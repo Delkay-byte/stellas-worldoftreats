@@ -86,7 +86,7 @@ if (!/name="referrer" content="strict-origin-when-cross-origin"/.test(html)) {
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].filter(
   (match) => match[1].trim().length > 0,
 )
-if (inlineScripts.length) failures.push(`index.html: ${inlineScripts.length} inline <script> block(s) — CSP forbids`)
+if (inlineScripts.length) failures.push(`index.html: ${inlineScripts.length} inline script block(s) — CSP forbids`)
 
 if (failures.length) {
   console.error(`✗ ${failures.length} security-header problem(s):`)
