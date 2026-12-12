@@ -76,7 +76,12 @@ jobs:
           set -euo pipefail
           gitleaks git . --config .gitleaks.toml --redact --verbose --exit-code 1 \
             --report-format sarif --report-path gitleaks-results.sarif
+      # Findings still fail this job (gitleaks --exit-code 1). The upload is
+      # documentation only: on a repo whose code scanning is not enabled, the
+      # API answers "Resource not accessible by integration", which must never
+      # mask a clean scan.
       - name: Upload SARIF to code scanning
+        continue-on-error: true
         if: always() && hashFiles('gitleaks-results.sarif') != ''
         uses: github/codeql-action/upload-sarif@61cd654b0ac758aa1152c5dc14394473d3a4dce9 # v3
         with:
@@ -118,7 +123,12 @@ jobs:
             --sarif --output semgrep.sarif \
             --exclude dist --exclude node_modules
 
+      # Findings still fail this job on --error. The upload is documentation
+      # only: on a repo whose code scanning is not enabled, the API answers
+      # "Resource not accessible by integration", which must never mask a
+      # clean scan.
       - name: Upload SARIF to code scanning
+        continue-on-error: true
         if: always() && hashFiles('semgrep.sarif') != ''
         uses: github/codeql-action/upload-sarif@38112626f97ac1fd7acf3df7ebca51f4677c1b38 # codeql-bundle-v2.27.6
         with:
