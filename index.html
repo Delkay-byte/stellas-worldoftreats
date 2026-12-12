@@ -92,11 +92,11 @@
 
     <!-- Clickjacking guard: first script on the page, external (CSP-safe). -->
     <script src="%BASE_URL%security/frame-bust.js"></script>
-    <!-- [DOMAIN] Add <link rel="canonical" href="https://YOUR-DOMAIN/" /> here
-         once the domain is live. Keep it commented out until then: a canonical
-         pointing at a domain that does not exist tells Google to ignore this
-         page. (Written without angle brackets so the SAST rule sees a comment,
-         not a tag.) -->
+    <!-- [DOMAIN] When the domain is live, add a canonical link element here
+         pointing at https://YOUR-DOMAIN/ . Leave it out until then: a canonical
+         aimed at a domain that does not exist tells Google to ignore this page.
+         Keep it commented out (as text, without tag punctuation) until the
+         domain resolves, otherwise the SAST rule correctly reads it as a tag. -->
 
     <!-- Editorial display serif + clean UI sans. Swappable in one place.
          SUBRESOURCE INTEGRITY: Google Fonts returns UA-specific CSS (Chrome/

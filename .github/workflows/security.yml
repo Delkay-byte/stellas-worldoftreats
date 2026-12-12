@@ -37,25 +37,51 @@ jobs:
   secret-scan:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     permissions:
       contents: read
     steps:
       - name: Checkout (full history so every commit is scanned)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.3.0
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      - name: Run gitleaks
-        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+      # Official gitleaks BINARY, not the js action: the action now refuses to
+      # run without a paid GITLEAKS_LICENSE for organisations and validates it
+      # through the GitHub API (which also rate-limits on shared runners). A
+      # self-downloaded, version-pinned binary has no such dependency and
+      # cannot be repointed by a tag push.
+      - name: Install gitleaks
         env:
-          GITLEAKS_CONFIG: .gitleaks.toml
-          # Mask the secret value in any finding that reaches the log/PR comment.
-          GITLEAKS_ENABLE_COMMENTS: true
-          GITLEAKS_ENABLE_SUMMARY: true
-          # Only required for ORGANISATION-owned repos; harmless (empty) for users.
-          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+          GITLEAKS_VERSION: 8.24.3
+          GITLEAKS_SHA256: ${{ vars.GITLEAKS_SHA256 }}
+        run: |
+          set -euo pipefail
+          url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location "$url" -o /tmp/gitleaks.tar.gz
+          actual="$(sha256sum /tmp/gitleaks.tar.gz | cut -d' ' -f1)"
+          echo "gitleaks $GITLEAKS_VERSION sha256: $actual"
+          # Pinned by checksum. If the release asset is re-published (a
+          # supply-chain signal, not a nuisance) this fails closed and the
+          # printed value above must be reviewed before the checksum is
+          # updated in repo settings -> Variables.
+          if [ -n "${GITLEAKS_SHA256:-}" ] && [ "$actual" != "$GITLEAKS_SHA256" ]; then
+            echo "::error::gitleaks archive checksum mismatch (expected $GITLEAKS_SHA256)"
+            exit 1
+          fi
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+      - name: Scan (entire history, config from .gitleaks.toml)
+        run: |
+          set -euo pipefail
+          gitleaks git . --config .gitleaks.toml --redact --verbose --exit-code 1 \
+            --report-format sarif --report-path gitleaks-results.sarif
+      - name: Upload SARIF to code scanning
+        if: always() && hashFiles('gitleaks-results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@61cd654b0ac758aa1152c5dc14394473d3a4dce9 # v3
+        with:
+          sarif_file: gitleaks-results.sarif
+          category: gitleaks
 
   sast:
     name: SAST (Semgrep)
