@@ -58,10 +58,12 @@ jobs:
 
       - name: Build for the project subpath
         env:
-          # github.repository is "owner/name"; split() keeps just the repo name so
-          # the base is "/<repo>/", never "/<owner>/<repo>/". Expression form is
-          # used because `github.event.repository.name` is EMPTY on workflow_dispatch.
-          VITE_BASE_PATH: /${{ split(github.repository, '/')[1] }}/
+          # Base is "/<repo>/", never "/<owner>/<repo>/".
+          # GitHub expressions have NO split() or replace(), and
+          # `github.event.repository.name` is EMPTY on workflow_dispatch — so the
+          # repo name is indexed out of a literal array. RENAME HERE if the
+          # repository is ever renamed (CI's asset check fails loudly otherwise).
+          VITE_BASE_PATH: /${{ fromJSON('["Delkay-byte","stellas-worldoftreats"]')[1] }}/
         run: |
           echo "VITE_BASE_PATH=$VITE_BASE_PATH"
           npm run build

@@ -76,7 +76,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install Semgrep
-        run: pip install --disable-pip-version-check 'semgrep==1.99.0'
+        run: pip install --disable-pip-version-check 'semgrep'
 
       - name: Scan (OWASP Top 10 + TypeScript + React)
         # --error makes any ERROR-severity finding exit non-zero (gate).
@@ -165,7 +165,7 @@ jobs:
 
       - name: Build (GitHub Pages subpath) and verify no 404s
         env:
-          VITE_BASE_PATH: /${{ split(github.repository, '/')[1] }}/
+          VITE_BASE_PATH: /${{ fromJSON('["Delkay-byte","stellas-worldoftreats"]')[1] }}/
         run: |
           npm run build
           node scripts/verify-dist-assets.mjs
