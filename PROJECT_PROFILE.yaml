@@ -1,0 +1,114 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  BloomCore project profile — Stella's worldoftreats
+#  schema: bloomcore-project-profile/v1 · BC-SEC-STD-001 v1.0
+#
+#  This profile exists to bound scope HONESTLY. It is a static storefront, not
+#  a SaaS: there is no backend, no identity, no database and no payment path.
+#  Reading it as a SaaS profile would invent controls that cannot exist here.
+# ─────────────────────────────────────────────────────────────────────────────
+schema: bloomcore-project-profile/v1
+
+application: Stellas worldoftreats
+repository: https://github.com/Delkay-byte/stellas-worldoftreats
+adopted_standard: BC-SEC-STD-001
+adopted_version: '1.0'
+
+architecture:
+  application_type: marketing_site # no server-side code of our own
+  frontend:
+    framework: React 19 + TypeScript (strict) + Vite 7
+    styling: Tailwind CSS v4
+    rendering: client-side SPA, hash routing (#qr)
+    build_output: static files (dist/) — no SSR, no API routes
+  backend:
+    present: false
+    detail: 'None. Orders and inquiries hand off to WhatsApp via wa.me deep links; directions open Google Maps.'
+  apis:
+    consumed: [whatsapp (deep link only), google-maps (deep link + embed iframe)]
+    owned: []
+    notes: 'No request carries customer data to a server we control — there is no server we control.'
+  data:
+    stores: 'Browser localStorage (cart contents only, never transmitted)'
+    server_side_pii: false
+  identity:
+    present: false
+    detail: 'No accounts, no login, no sessions, no tokens.'
+  hosting:
+    production: Cloudflare Pages (custom domain, base "/")
+    preview: GitHub Pages project site (base "/<repo>/", no custom headers)
+  deployment:
+    ci: GitHub Actions
+    deploy_workflows: ['.github/workflows/deploy-pages.yml']
+    gates_workflows: ['.github/workflows/security.yml']
+    approvals: 'CODEOWNERS + branch protection (see docs/security/SECURITY_PROFILE.md)'
+
+tenancy:
+  enabled: false
+  levels: []
+  isolation_enforced_at: 'not-applicable'
+
+data:
+  classification: [public]
+  personal_data: false # customer input is composed client-side and sent to WhatsApp by the customer
+  financial_records: false
+  payment_settlement: false
+  regulated: false
+  retention_documented: 'not-applicable (nothing is stored server-side)'
+
+risk:
+  level: low
+  rationale: >-
+    Public brochure site. No authentication, no server-side data store, no
+    money movement. The realistic threats are client-side code injection via
+    tampered browser storage, clickjacking, tabnabbing, a leaked deploy secret
+    and supply-chain compromise of a dependency — all covered below.
+  internet_facing: true
+  privileged_operators: false
+
+business_critical_workflows:
+  - id: order-handoff
+    description: 'Customer composes an order in the drawer and sends it to the shop WhatsApp number.'
+    integrity_risk: 'Tampered prices/quantities are re-validated against the catalogue before the message is built.'
+  - id: inquiry-handoff
+    description: 'Custom-cake inquiry form → WhatsApp message.'
+    integrity_risk: 'Enumerated fields (occasion/budget/service) are re-checked against their allow-lists.'
+  - id: directions
+    description: 'Google Maps directions link + map embed.'
+    integrity_risk: 'Destination coordinates come from our own JSON, not from the URL.'
+
+external_integrations:
+  - name: WhatsApp
+    type: deep-link
+    handles: [public_data]
+    credential: none
+  - name: Google Maps
+    type: embed + deep link
+    handles: [public_data]
+    credential: none
+  - name: Google Fonts
+    type: third-party stylesheet/font CDN
+    handles: [public_data]
+    credential: none
+    mitigation: 'Subresource Integrity hashes pinned per user-agent family (scripts/verify-font-sri.mjs)'
+
+required_modules:
+  - source_static # Semgrep p/default + p/typescript + p/react
+  - dependency_scan # npm audit (high/critical) + Dependabot
+  - secret_scan # gitleaks
+  - custom_checks # project scripts: headers, SRI, assets, gitignore
+
+optional_modules:
+  - sbom_generation
+
+not_in_scope:
+  - 'Server-side or API penetration testing — there is no server of ours to test.'
+  - 'Authentication / session / tenant-isolation testing — no accounts exist.'
+  - 'Payment integrity — no payment path exists.'
+  - 'Platform security of WhatsApp, Google Maps, Instagram, TikTok, GitHub Pages or Cloudflare (report to those providers).'
+  - 'Visitor device compromise or physical access.'
+  - 'Volumetric DDoS and load testing.'
+
+unknowns:
+  - 'Whether Cloudflare is configured with a WAF/bot-fight rule set for the custom domain — not verified.'
+  - 'GitHub branch protection (required reviews, force-push ban) is a repository SETTING; not verifiable from code.'
+  - 'Google Fonts CSS is third-party content; SRI hashes are re-checked in CI but Google can still change the file at any time.'

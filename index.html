@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!--
+      ── SEO + rich link preview ─────────────────────────────────────────────
+      Every value below mirrors the `seo` block in
+      src/data/stellas-worldoftreats-data.json. Crawlers read this static
+      block before React runs; <SeoHead> re-applies the same values at
+      runtime, so the JSON stays the single source of truth.
+
+      DOMAIN ACTIVATION (one step, after buying the domain on Cloudflare):
+        1. set `seo.siteUrl` in src/data/stellas-worldoftreats-data.json
+        2. uncomment the two lines tagged [DOMAIN] below
+        3. add the `Sitemap:` line to public/robots.txt
+    -->
+    <title>Stella's worldoftreats — Sweetness Made Beautiful | Cakes, Cupcakes & Treats in Tema</title>
+    <meta
+      name="description"
+      content="Freshly baked celebration cakes, cupcakes, small chops, savories & Christmas promos in Community 22, Tema. Free delivery in Community 22. Order on WhatsApp: +233 54 712 0079."
+    />
+    <meta
+      name="keywords"
+      content="cakes Tema, bakery Community 22 Tema, cupcakes Tema Ghana, small chops Tema, savories Ghana, celebration cakes Greater Accra, Christmas cakes Ghana, wedding cakes Tema, order cake on WhatsApp Tema, bakery Ghana"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Stella's worldoftreats" />
+    <meta name="theme-color" content="#FAF8F5" />
+
+    <!--
+      ── SECURITY HEAD (works on GitHub Pages, which ignores public/_headers) ─
+      CSP locks the page to same-origin scripts (no inline JS anywhere — Vite
+      emits none), same-origin + Google Fonts styles, Google Fonts files, and
+      images from self / data: / https: (QR canvas output, Unsplash/Pexels are
+      stored locally). `form-action` only allows our own forms and WhatsApp.
+      `frame-ancestors` cannot be enforced from a <meta> tag, so clickjacking is
+      covered by public/_headers on Cloudflare plus the frame-bust guard in
+      src/main.tsx. `%BASE_URL%` is replaced by Vite for subpath deploys.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-src 'self' https://www.google.com https://maps.google.com; upgrade-insecure-requests"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Local search signals: Community 22, Tema (Greater Accra, Ghana) -->
+    <meta name="geo.region" content="GH-AA" />
+    <meta name="geo.placename" content="Community 22, Tema" />
+    <meta name="geo.position" content="5.704154;-0.021425" />
+    <meta name="ICBM" content="5.704154, -0.021425" />
+
+    <!-- Open Graph — WhatsApp, Telegram, Facebook, LinkedIn, iMessage -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stella's worldoftreats" />
+    <meta property="og:locale" content="en_GH" />
+    <meta property="og:title" content="Stella's worldoftreats — Sweetness Made Beautiful | Cakes, Cupcakes & Treats in Tema" />
+    <meta
+      property="og:description"
+      content="Freshly baked celebration cakes, cupcakes, small chops, savories & Christmas promos in Community 22, Tema. Free delivery in Community 22. Order on WhatsApp: +233 54 712 0079."
+    />
+    <meta property="og:image" content="%BASE_URL%images/stella-share-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Stella's worldoftreats — Sweetness Made Beautiful. Celebration cakes, cupcakes, small chops and savories baked in Community 22, Tema."
+    />
+    <!-- [DOMAIN] <meta property="og:url" content="https://YOUR-DOMAIN/" /> -->
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stella's worldoftreats — Sweetness Made Beautiful | Cakes, Cupcakes & Treats in Tema" />
+    <meta
+      name="twitter:description"
+      content="Freshly baked celebration cakes, cupcakes, small chops, savories & Christmas promos in Community 22, Tema. Free delivery in Community 22. Order on WhatsApp: +233 54 712 0079."
+    />
+    <meta name="twitter:image" content="%BASE_URL%images/stella-share-card.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Stella's worldoftreats — Sweetness Made Beautiful. Celebration cakes, cupcakes, small chops and savories baked in Community 22, Tema."
+    />
+
+    <!-- Favicons + mobile home-screen icon (Stella's logo badge) -->
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="icon" type="image/png" sizes="180x180" href="%BASE_URL%images/stella-touch-icon.png" />
+    <link rel="apple-touch-icon" href="%BASE_URL%images/stella-touch-icon.png" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+
+    <!-- Clickjacking guard: first script on the page, external (CSP-safe). -->
+    <script src="%BASE_URL%security/frame-bust.js"></script>
+    <!-- [DOMAIN] <link rel="canonical" href="https://YOUR-DOMAIN/" /> -->
+
+    <!-- Editorial display serif + clean UI sans. Swappable in one place.
+         SUBRESOURCE INTEGRITY: Google Fonts returns UA-specific CSS (Chrome/
+         Firefox vs Safari/iOS), so a single hash would break fonts on iOS. The
+         three hashes below are pinned per UA family by .github/workflows/
+         security.yml, which re-verifies them on every push and PR. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+      integrity="sha384-MB0RNVuR5GOXrwbdCITxzU9vAo2dBdESwxvpYBEh6Vm98mg+i5WzgoRGDdjHGiru sha384-vv2u2bN00lLkadH0BGhapLd2598FCn7GW0HIhT9ISztkhcOYY1s1/n/R2oLphtSj"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

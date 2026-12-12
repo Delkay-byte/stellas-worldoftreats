@@ -1,0 +1,876 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "lastUpdated": "2026-12-11",
+    "notesForMaintainer": "Edit promos, active status, prices (GHS), product details and image paths here. Use approved, watermark-free bakery photos or the supplied brand images."
+  },
+  "seo": {
+    "siteUrl": "",
+    "title": "Stella's worldoftreats — Sweetness Made Beautiful | Cakes, Cupcakes & Treats in Tema",
+    "shortTitle": "Stella's worldoftreats",
+    "description": "Freshly baked celebration cakes, cupcakes, small chops, savories & Christmas promos in Community 22, Tema. Free delivery in Community 22. Order on WhatsApp: +233 54 712 0079.",
+    "shareImage": "/images/stella-share-card.png",
+    "shareImageAlt": "Stella's worldoftreats — Sweetness Made Beautiful. Celebration cakes, cupcakes, small chops and savories baked in Community 22, Tema.",
+    "locale": "en_GH",
+    "keywords": "cakes Tema, bakery Community 22 Tema, cupcakes Tema Ghana, small chops Tema, savories Ghana, celebration cakes Greater Accra, Christmas cakes Ghana, wedding cakes Tema, order cake on WhatsApp Tema, bakery Ghana",
+    "priceRange": "GHS 80 - GHS 1,200",
+    "domainActivation": "When the Cloudflare domain is bought, set siteUrl to the live origin (e.g. https://example.com). SeoHead then emits og:url + <link rel=canonical> automatically, and public/robots.txt can gain its Sitemap: line. Nothing else changes."
+  },
+  "brand": {
+    "nameTop": "Stella's",
+    "nameBottom": "worldoftreats",
+    "tagline": "Sweetness Made Beautiful",
+    "websiteUrl": "https://stellasworldoftreats.com",
+    "logoImage": "/images/stella-logo.png",
+    "whatsappNumber": "233547120079",
+    "phoneDisplay": "+233 54 712 0079",
+    "currency": "GHS",
+    "currencySymbol": "GH¢",
+    "socials": {
+      "instagram": {
+        "handle": "Stella'sworldoftreats",
+        "url": "https://www.instagram.com/stellasworldoftreats/"
+      },
+      "tiktok": {
+        "handle": "Stella'sworldoftreats",
+        "url": "https://www.tiktok.com/@stellasworldoftreats"
+      }
+    }
+  },
+  "delivery": {
+    "baseLocation": "Community 22, Tema",
+    "freeDeliveryZones": [
+      "Community 22, Tema"
+    ],
+    "outsideBaseZonePolicy": "Location-based delivery fee applies outside Community 22, Tema; exact fee confirmed when ordering.",
+    "pickupAvailable": true,
+    "notes": "Confirm exact delivery fee and turnaround time with Stella on WhatsApp."
+  },
+  "activePromoCampaign": {
+    "enabled": true,
+    "badge": "Christmas Promo",
+    "title": "The Christmas Collection",
+    "subtitle": "Christmas cupcake boxes from GHS 80 and festive food baskets from GHS 220. Pre-orders are open, with free delivery within Community 22, Tema.",
+    "ctaLabel": "Order on WhatsApp",
+    "image": "/images/xmas-cupcakes-hero.jpg",
+    "imageAlt": "Christmas cupcakes decorated with candy cane and gingerbread icing"
+  },
+  "hero": {
+    "eyebrow": "Community 22, Tema · cakes, small chops & savories",
+    "primaryCta": "Order on WhatsApp",
+    "secondaryCta": "Explore menu",
+    "priceNote": "Signature cakes from GHS 300 · free delivery in Community 22, Tema",
+    "scrollHint": "Scroll to see the bake",
+    "stages": [
+      {
+        "id": "signature",
+        "eyebrow": "The signature bake",
+        "titleLines": [
+          "Fresh from",
+          "the oven."
+        ],
+        "italicLine": 1,
+        "body": "Butter-creamed sponges, whipped ganache and berries — layered by hand the morning they leave the studio.",
+        "caption": "Chocolate Truffle Layer Cake",
+        "note": "Hand-finished in small batches",
+        "image": {
+          "url": "/images/hero-chocolate-cake.jpg",
+          "alt": "Chocolate truffle layer cake with ganache drip and piped rosettes"
+        }
+      },
+      {
+        "id": "craft",
+        "eyebrow": "The craft & layers",
+        "titleLines": [
+          "Layers you",
+          "can taste."
+        ],
+        "italicLine": 1,
+        "body": "Frosted celebration tiers stacked by hand, buttercream rosettes piped to order and cupcakes to match.",
+        "caption": "Celebration layers & cupcakes",
+        "note": "Piped, stacked and filled to order",
+        "image": {
+          "url": "/images/hero-celebration-cake.jpg",
+          "alt": "White celebration cake layered with cream and fresh berries"
+        },
+        "inset": {
+          "url": "/images/cupcake-tray.jpg",
+          "alt": "Tray of cupcakes piped with pastel buttercream"
+        }
+      },
+      {
+        "id": "festive",
+        "eyebrow": "The festive box & savories",
+        "titleLines": [
+          "Festive boxes,",
+          "small chops."
+        ],
+        "italicLine": 1,
+        "body": "Christmas hampers, samosa boxes, peppered chicken and puff-puff — packed hot for the table.",
+        "caption": "Party platter & Christmas hamper",
+        "note": "Pre-orders open · free delivery in Tema",
+        "image": {
+          "url": "/images/hero-finger-food.jpg",
+          "alt": "Platter of assorted small chops with dipping sauces"
+        },
+        "inset": {
+          "url": "/images/xmas-collection-hero.jpg",
+          "alt": "Christmas hamper basket packed with festive bakes"
+        }
+      }
+    ]
+  },
+  "location": {
+    "latitude": 5.704154,
+    "longitude": -0.021425,
+    "plusCode": "PX3H+MC8 Tema",
+    "area": "Community 22, Tema, Ghana"
+  },
+  "cakes": {
+    "sizes": [
+      "6 Inch",
+      "8 Inch",
+      "10 Inch",
+      "12 Inch"
+    ],
+    "layers": [
+      {
+        "id": "single",
+        "label": "Single Layer"
+      },
+      {
+        "id": "double",
+        "label": "Double Layer"
+      },
+      {
+        "id": "triple",
+        "label": "Triple Layer"
+      }
+    ],
+    "finishes": [
+      {
+        "id": "buttercream",
+        "label": "Buttercream (BC)",
+        "shortLabel": "BC"
+      },
+      {
+        "id": "whipped-cream",
+        "label": "Whipped Cream",
+        "shortLabel": "Whipped Cream"
+      },
+      {
+        "id": "fondant",
+        "label": "Fondant",
+        "shortLabel": "Fondant"
+      }
+    ],
+    "pricingMatrixGhs": {
+      "6 Inch": {
+        "single": {
+          "buttercream": 300,
+          "whipped-cream": 350,
+          "fondant": 350
+        },
+        "double": {
+          "buttercream": 500,
+          "whipped-cream": 550,
+          "fondant": 550
+        },
+        "triple": {
+          "buttercream": 650,
+          "whipped-cream": 700,
+          "fondant": 700
+        }
+      },
+      "8 Inch": {
+        "single": {
+          "buttercream": 450,
+          "whipped-cream": 500,
+          "fondant": 500
+        },
+        "double": {
+          "buttercream": 650,
+          "whipped-cream": 700,
+          "fondant": 700
+        },
+        "triple": {
+          "buttercream": 800,
+          "whipped-cream": 900,
+          "fondant": 900
+        }
+      },
+      "10 Inch": {
+        "single": {
+          "buttercream": 600,
+          "whipped-cream": 700,
+          "fondant": 700
+        },
+        "double": {
+          "buttercream": 800,
+          "whipped-cream": 900,
+          "fondant": 900
+        },
+        "triple": {
+          "buttercream": 900,
+          "whipped-cream": 1000,
+          "fondant": 1000
+        }
+      },
+      "12 Inch": {
+        "single": {
+          "buttercream": 700,
+          "whipped-cream": 800,
+          "fondant": 800
+        },
+        "double": {
+          "buttercream": 900,
+          "whipped-cream": 1000,
+          "fondant": 1000
+        },
+        "triple": {
+          "buttercream": 1050,
+          "whipped-cream": 1200,
+          "fondant": 1200
+        }
+      }
+    },
+    "finishImages": {
+      "buttercream": {
+        "url": "/images/cake-buttercream.jpg",
+        "alt": "Chocolate cake finished with piped buttercream rosettes"
+      },
+      "whipped-cream": {
+        "url": "/images/whipped-cream-finish.jpg",
+        "alt": "Whipped cream being spread over a fresh cake layer"
+      },
+      "fondant": {
+        "url": "/images/cake-fondant.jpg",
+        "alt": "White celebration cake finished in smooth fondant"
+      }
+    },
+    "sizeTiers": [
+      {
+        "size": "6 Inch",
+        "image": {
+          "url": "/images/cake-buttercream.jpg",
+          "alt": "Six inch chocolate cake finished with piped buttercream rosettes"
+        }
+      },
+      {
+        "size": "8 Inch",
+        "image": {
+          "url": "/images/funfetti-rainbow-cake.jpg",
+          "alt": "Eight inch celebration cake with colourful sponge layers"
+        }
+      },
+      {
+        "size": "10 Inch",
+        "image": {
+          "url": "/images/hero-celebration-cake.jpg",
+          "alt": "Ten inch celebration cake layered with cream and fresh berries"
+        }
+      },
+      {
+        "size": "12 Inch",
+        "image": {
+          "url": "/images/tiered-wedding-cake.jpg",
+          "alt": "Twelve inch tiered celebration cake finished with fresh flowers"
+        }
+      }
+    ],
+    "customNotesPlaceholder": "Sponge flavor, inscription/message, and event date to be confirmed with customer."
+  },
+  "catalogItems": [
+    {
+      "id": "cupcakes-half-dozen",
+      "name": "Half a Dozen Cupcakes",
+      "category": "cupcakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 150,
+      "promoPriceGhs": null,
+      "unitLabel": "6 cupcakes",
+      "description": "Freshly baked cupcakes box of 6.",
+      "includes": [],
+      "image": {
+        "url": "/images/cupcakes-half-dozen.jpg",
+        "alt": "Half a dozen cupcakes in a bakery box"
+      }
+    },
+    {
+      "id": "cupcakes-dozen",
+      "name": "A Dozen Cupcakes",
+      "category": "cupcakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 300,
+      "promoPriceGhs": null,
+      "unitLabel": "12 cupcakes",
+      "description": "Freshly baked cupcakes box of 12.",
+      "includes": [],
+      "image": {
+        "url": "/images/cupcakes-dozen.jpg",
+        "alt": "One dozen frosted cupcakes"
+      }
+    },
+    {
+      "id": "cupcakes-two-dozens",
+      "name": "Two Dozens Cupcakes",
+      "category": "cupcakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 550,
+      "promoPriceGhs": null,
+      "unitLabel": "24 cupcakes",
+      "description": "Freshly baked cupcakes pack of 24 for celebrations and gatherings.",
+      "includes": [],
+      "photoKey": "cupcakeTray",
+      "image": {
+        "url": "/images/cupcake-tray.jpg",
+        "alt": "A tray of piped buttercream cupcakes for a two dozen box"
+      }
+    },
+    {
+      "id": "xmas-mini-cupcake-box",
+      "name": "Mini Cupcake Box (Christmas Promo)",
+      "category": "christmas-promo",
+      "active": true,
+      "isPromo": true,
+      "promoTag": "Christmas Promo",
+      "priceGhs": 80,
+      "promoPriceGhs": null,
+      "unitLabel": "4 cupcakes",
+      "description": "Four festive Christmas cupcakes finished with green buttercream trees and gold star toppers.",
+      "includes": [
+        "4 holiday cupcakes"
+      ],
+      "image": {
+        "url": "/images/xmas-mini-cupcake-box.jpg",
+        "alt": "Christmas tree cupcakes with green frosting and gold star toppers"
+      }
+    },
+    {
+      "id": "xmas-classic-cupcake-box",
+      "name": "Classic Cupcake Box (Christmas Promo)",
+      "category": "christmas-promo",
+      "active": true,
+      "isPromo": true,
+      "promoTag": "Christmas Promo",
+      "priceGhs": 120,
+      "promoPriceGhs": null,
+      "unitLabel": "6 cupcakes",
+      "description": "Six festive Christmas cupcakes decorated with red, green and cream buttercream swirls.",
+      "includes": [
+        "6 holiday cupcakes"
+      ],
+      "image": {
+        "url": "/images/xmas-classic-cupcake-box.jpg",
+        "alt": "Classic Christmas cupcakes with red, green and cream buttercream swirls"
+      }
+    },
+    {
+      "id": "xmas-mini-basket",
+      "name": "Mini Christmas Basket",
+      "category": "christmas-promo",
+      "active": true,
+      "isPromo": true,
+      "promoTag": "Christmas Promo",
+      "priceGhs": 220,
+      "promoPriceGhs": null,
+      "unitLabel": "1 basket",
+      "description": "Mini Christmas food basket. Every basket includes 5 sausage rolls.",
+      "includes": [
+        "2 meat pies",
+        "2 samosas",
+        "2 spring rolls",
+        "2 chicken pieces",
+        "5 sausage rolls",
+        "1 Don Simon drink"
+      ],
+      "image": {
+        "url": "/images/xmas-mini-basket.jpg",
+        "alt": "Mini Christmas food basket with festive treats"
+      }
+    },
+    {
+      "id": "xmas-classic-basket",
+      "name": "Classic Christmas Basket",
+      "category": "christmas-promo",
+      "active": true,
+      "isPromo": true,
+      "promoTag": "Christmas Promo",
+      "priceGhs": 300,
+      "promoPriceGhs": null,
+      "unitLabel": "1 basket",
+      "description": "Classic Christmas food basket. Every basket includes 5 sausage rolls.",
+      "includes": [
+        "4 meat pies",
+        "4 samosas",
+        "4 spring rolls",
+        "4 chicken pieces",
+        "5 sausage rolls",
+        "1 Don Simon drink"
+      ],
+      "image": {
+        "url": "/images/xmas-classic-basket.jpg",
+        "alt": "Classic Christmas food basket with chicken and savory bites"
+      }
+    },
+    {
+      "id": "xmas-premium-basket",
+      "name": "Premium Christmas Basket",
+      "category": "christmas-promo",
+      "active": true,
+      "isPromo": true,
+      "promoTag": "Christmas Promo",
+      "priceGhs": 380,
+      "promoPriceGhs": null,
+      "unitLabel": "1 basket",
+      "description": "Premium Christmas food basket. Every basket includes 5 sausage rolls.",
+      "includes": [
+        "6 meat pies",
+        "6 samosas",
+        "6 spring rolls",
+        "6 chicken pieces",
+        "5 sausage rolls",
+        "1 Don Simon drink"
+      ],
+      "image": {
+        "url": "/images/xmas-premium-basket.jpg",
+        "alt": "Premium Christmas food basket with festive bites and drink"
+      }
+    },
+    {
+      "id": "chocolate-truffle",
+      "name": "Chocolate Truffle Layer Cake",
+      "category": "cakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "Bestseller",
+      "priceGhs": 350,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "8-inch round · serves 16–20",
+      "description": "Dark cocoa sponge, whipped truffle ganache and piped chocolate rosettes. The birthday heavyweight.",
+      "includes": [],
+      "photoKey": "chocolateCake",
+      "options": [
+        {
+          "label": "Add “Happy Birthday” gold plaque",
+          "priceDelta": 25
+        },
+        {
+          "label": "Extra candle set",
+          "priceDelta": 10
+        }
+      ],
+      "image": {
+        "url": "/images/hero-chocolate-cake.jpg",
+        "alt": "Chocolate truffle layer cake with ganache drip and piped rosettes"
+      }
+    },
+    {
+      "id": "vanilla-berry",
+      "name": "Vanilla Berry Cake",
+      "category": "cakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "Most photographed",
+      "priceGhs": 320,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "7-inch round · serves 10–12",
+      "description": "Vanilla-bean sponge set with cream cheese, dressed with fresh berries and chocolate shards.",
+      "includes": [],
+      "photoKey": "vanillaBerryCake",
+      "image": {
+        "url": "/images/berry-cream-cake.jpg",
+        "alt": "Vanilla berry cake topped with fresh strawberries and berries"
+      }
+    },
+    {
+      "id": "carrot-walnut",
+      "name": "Spiced Carrot Cake",
+      "category": "cakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 280,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "7-inch round · serves 10–12",
+      "description": "Cinnamon-spiced carrot, walnut crunch and a generous ridge of mascarpone frosting.",
+      "includes": [],
+      "photoKey": "carrotCake",
+      "image": {
+        "url": "/images/carrot-cake-layers.jpg",
+        "alt": "Slices of spiced carrot cake with cream cheese frosting and walnuts"
+      }
+    },
+    {
+      "id": "orange-entremet",
+      "name": "Tangerine Entremet",
+      "category": "cakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "Made to order",
+      "priceGhs": 420,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "6-inch · serves 6–8",
+      "description": "Silk-set cream, candied citrus and a mirror glaze finished by hand with gold leaf.",
+      "includes": [],
+      "photoKey": "orangeEntremet",
+      "image": {
+        "url": "/images/orange-entremet.jpg",
+        "alt": "Orange mirror-glaze entremet with a glossy finish"
+      }
+    },
+    {
+      "id": "white-chocolate-cake",
+      "name": "White Chocolate & Berry Cake",
+      "category": "cakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 380,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "8-inch round · serves 16–20",
+      "description": "Blush-pink buttercream, seasonal berries and a dusting of edible sparkle.",
+      "includes": [],
+      "photoKey": "berryCelebrationCake",
+      "image": {
+        "url": "/images/hero-celebration-cake.jpg",
+        "alt": "White celebration cake layered with cream and fresh berries"
+      }
+    },
+    {
+      "id": "funfetti-sprinkle",
+      "name": "Funfetti Sprinkle Cake",
+      "category": "cakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 230,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "6-inch round · serves 8–10",
+      "description": "Rainbow-speckled vanilla sponge, vanilla buttercream drip and a colour explosion of sprinkles.",
+      "includes": [],
+      "photoKey": "sprinkleCake",
+      "image": {
+        "url": "/images/funfetti-rainbow-cake.jpg",
+        "alt": "Colourful funfetti layer cake with rainbow sponge layers"
+      }
+    },
+    {
+      "id": "slice-box",
+      "name": "Layered Slice Box",
+      "category": "cakes",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 90,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "4 assorted slices",
+      "description": "Four cake-shop slices — cream, cocoa and sponge — boxed for tea, desks and slow Sundays.",
+      "includes": [],
+      "photoKey": "sliceBox",
+      "image": {
+        "url": "/images/pexels-slice-box.jpg",
+        "alt": "Chocolate cake slices packed in a gift box"
+      }
+    },
+    {
+      "id": "party-platter",
+      "name": "The Party Platter",
+      "category": "small-chops",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "Bestseller",
+      "priceGhs": 450,
+      "promoPriceGhs": null,
+      "priceMode": "from",
+      "unitLabel": "From 25 pieces · serves 8–10",
+      "description": "Samosa, spring rolls, peppered gizzard and puff-puff, arranged on a wrap-around platter.",
+      "includes": [],
+      "photoKey": "fingerFoodPlatter",
+      "options": [
+        {
+          "label": "Vegetable filling only",
+          "priceDelta": 0
+        },
+        {
+          "label": "Add extra peppered chicken (25 pcs)",
+          "priceDelta": 120
+        }
+      ],
+      "image": {
+        "url": "/images/hero-finger-food.jpg",
+        "alt": "Platter of assorted small chops with dipping sauces"
+      }
+    },
+    {
+      "id": "samosa",
+      "name": "Savoury Samosa",
+      "category": "small-chops",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 150,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "25 pieces",
+      "description": "Hand-folded pastry packed with spiced potato and peas. Shipped crisp and warm.",
+      "includes": [],
+      "photoKey": "samosa",
+      "image": {
+        "url": "/images/hero-samosa.jpg",
+        "alt": "Golden samosas plated with fresh chilli"
+      }
+    },
+    {
+      "id": "peppered-chicken",
+      "name": "Peppered Chicken Skewers",
+      "category": "small-chops",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 220,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "12 skewers",
+      "description": "Charred chicken thighs brushed with suya-style pepper — smoky, juicy and never dry.",
+      "includes": [],
+      "photoKey": "chickenSkewers",
+      "options": [
+        {
+          "label": "Mild heat",
+          "priceDelta": 0
+        },
+        {
+          "label": "Extra hot suya dust",
+          "priceDelta": 0
+        }
+      ],
+      "image": {
+        "url": "/images/pexels-chicken-skewers.jpg",
+        "alt": "Peppered chicken skewers served with greens"
+      }
+    },
+    {
+      "id": "puff-puff-tray",
+      "name": "Puff-Puff Tray",
+      "category": "small-chops",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 120,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "40 pieces",
+      "description": "Cloud-soft, golden puff-puff rolled to order. The quiet hero of every Ghanaian party.",
+      "includes": [],
+      "photoKey": "puffPuff",
+      "image": {
+        "url": "/images/pexels-puff-puff.jpg",
+        "alt": "A bowl of golden puff-puff ready for a party tray"
+      }
+    },
+    {
+      "id": "mini-cake-box",
+      "name": "Mini Cake Boxes",
+      "category": "small-chops",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 260,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "12 mini cakes",
+      "description": "Twelve bite-sized butter cakes — vanilla, cocoa and red velvet — ideal for dessert tables.",
+      "includes": [],
+      "photoKey": "miniCakes",
+      "image": {
+        "url": "/images/pexels-mini-cakes.jpg",
+        "alt": "Box of pink mini celebration cakes"
+      }
+    },
+    {
+      "id": "sweet-favours",
+      "name": "Sweet Table Plates",
+      "category": "small-chops",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 300,
+      "promoPriceGhs": null,
+      "priceMode": "from",
+      "unitLabel": "From 20 portions · 4 styles",
+      "description": "Panna cotta, shortcakes and fruit cups plated for dessert tables and office parties.",
+      "includes": [],
+      "photoKey": "dessertCups",
+      "image": {
+        "url": "/images/pexels-dessert-cups.jpg",
+        "alt": "Dessert cups finished with fresh berries for a sweet table"
+      }
+    },
+    {
+      "id": "butter-croissants",
+      "name": "Butter Croissants",
+      "category": "savories",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 180,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "Box of 8",
+      "description": "Laminated over two days with European butter — shatter-crisp outside, honeycomb inside.",
+      "includes": [],
+      "photoKey": "croissants",
+      "image": {
+        "url": "/images/croissants.jpg",
+        "alt": "Fresh butter croissants stacked on a board"
+      }
+    },
+    {
+      "id": "pastry-box",
+      "name": "Pastry Box",
+      "category": "savories",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 250,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "12 assorted pastries",
+      "description": "A mixed dozen — croissants, palmiers, danishes and a few sweet surprises.",
+      "includes": [],
+      "photoKey": "pastryBox",
+      "image": {
+        "url": "/images/pexels-pastry-box.jpg",
+        "alt": "Assorted pastries and cookies packed for a hamper"
+      }
+    },
+    {
+      "id": "savoury-breads",
+      "name": "Savoury Rise Breads",
+      "category": "savories",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 160,
+      "promoPriceGhs": null,
+      "priceMode": "fixed",
+      "unitLabel": "6 loaves · mix of 3",
+      "description": "Cocoa rye, seeded sourdough and soft milk buns, baked every morning.",
+      "includes": [],
+      "photoKey": "breadAssortment",
+      "image": {
+        "url": "/images/pexels-bread-assortment.jpg",
+        "alt": "Assortment of crusty savoury breads"
+      }
+    },
+    {
+      "id": "charcuterie-bake",
+      "name": "Hamper Bakes",
+      "category": "savories",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 340,
+      "promoPriceGhs": null,
+      "priceMode": "from",
+      "unitLabel": "From 10 pieces",
+      "description": "Savoury tarts, cheese straws and seeded crackers, boxed for gifting and hampers.",
+      "includes": [],
+      "photoKey": "hamperBakes",
+      "image": {
+        "url": "/images/pexels-hamper-bakes.jpg",
+        "alt": "Savoury tarts and bakes arranged on a wooden board"
+      }
+    },
+    {
+      "id": "wedding-tier",
+      "name": "Wedding & Celebration Tiers",
+      "category": "custom",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "Made to order",
+      "priceGhs": 1800,
+      "promoPriceGhs": null,
+      "priceMode": "from",
+      "unitLabel": "2–4 tiers · serves 60+",
+      "description": "Blush buttercream, fresh florals and a tasting session before we bake. Quoted by design.",
+      "includes": [],
+      "photoKey": "tieredCake",
+      "image": {
+        "url": "/images/tiered-wedding-cake.jpg",
+        "alt": "Tiered white wedding cake finished with fresh flowers"
+      }
+    },
+    {
+      "id": "dessert-wall",
+      "name": "Dessert Table & Walls",
+      "category": "custom",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 1200,
+      "promoPriceGhs": null,
+      "priceMode": "from",
+      "unitLabel": "From 80 pieces",
+      "description": "A styled table of cakes, cupcakes and cups — backdrop, props and setup included.",
+      "includes": [],
+      "photoKey": "dessertTable",
+      "image": {
+        "url": "/images/pexels-dessert-table.jpg",
+        "alt": "Dessert table filled with macarons and petits fours"
+      }
+    },
+    {
+      "id": "logo-cakes",
+      "name": "Corporate & Logo Cakes",
+      "category": "custom",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "",
+      "priceGhs": 650,
+      "promoPriceGhs": null,
+      "priceMode": "from",
+      "unitLabel": "8–10 inch · logo printed",
+      "description": "Edible-print logos, brand colours and gift notes for launch days and staff milestones.",
+      "includes": [],
+      "photoKey": "modernCelebrationCake",
+      "image": {
+        "url": "/images/modern-celebration-cake.jpg",
+        "alt": "Smooth-finished celebration cake ready for a logo or brand design"
+      }
+    },
+    {
+      "id": "bespoke-commission",
+      "name": "Bespoke Commission",
+      "category": "custom",
+      "active": true,
+      "isPromo": false,
+      "promoTag": "No price set",
+      "priceGhs": 0,
+      "promoPriceGhs": null,
+      "priceMode": "from",
+      "unitLabel": "Quoted per brief",
+      "description": "Have a design, an inspiration board or just a feeling? Let’s build it from the ground up.",
+      "includes": [],
+      "photoKey": "handsOnDough",
+      "image": {
+        "url": "/images/hands-dough.jpg",
+        "alt": "Bakers hands shaping dough from scratch"
+      }
+    }
+  ]
+}

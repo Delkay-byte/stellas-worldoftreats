@@ -1,0 +1,10 @@
+# Security contact — Stella's worldoftreats
+# https://www.rfc-editor.org/rfc/rfc9116
+#
+# Add the real IANA expiry (RFC 3339, UTC) a day or two before the next review.
+Expires: 2027-06-30T00:00:00.000Z
+# Replace with the source repository's "Report a vulnerability" URL
+# (GitHub → Security → Advisories → Report a vulnerability) once it exists.
+Contact: https://github.com/Delkay-byte/stellas-worldoftreats/security/advisories/new
+Preferred-Languages: en
+Canonical: /.well-known/security.txt

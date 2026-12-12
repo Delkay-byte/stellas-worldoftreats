@@ -1,0 +1,93 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Deploy the static storefront to GitHub Pages
+#  BloomCore BC-SEC-STD-001 §9 (CI/CD) · actions pinned by commit SHA.
+#
+#  Preview URL: https://<owner>.github.io/<repo>/
+#  That is a PROJECT site, so every asset must live under /<repo>/ — handled by
+#  VITE_BASE_PATH below plus `assetUrl()` in src/data/storeConfig.ts. The
+#  Cloudflare Pages production deploy is unaffected: it builds without
+#  VITE_BASE_PATH and defaults to "/", so no Cloudflare config ever needs
+#  changing for these previews.
+#
+#  Note: `github.event.repository.name` is EMPTY on workflow_dispatch, so the
+#  repo name is derived from `github.repository` instead (always populated).
+# ─────────────────────────────────────────────────────────────────────────────
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: only the Pages deploy needs a token, and only this job gets it.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; never cancel a deploy that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # nothing here pushes; don't leave a token on disk
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (locked, reproducible)
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc -b
+
+      - name: Security regression tests
+        run: npm test
+
+      - name: Build for the project subpath
+        env:
+          # github.repository is "owner/name"; split() keeps just the repo name so
+          # the base is "/<repo>/", never "/<owner>/<repo>/". Expression form is
+          # used because `github.event.repository.name` is EMPTY on workflow_dispatch.
+          VITE_BASE_PATH: /${{ split(github.repository, '/')[1] }}/
+        run: |
+          echo "VITE_BASE_PATH=$VITE_BASE_PATH"
+          npm run build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./dist
+          # dist/.well-known/security.txt is a dotfile — without this it is dropped.
+          include-hidden-files: true
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Report the preview URL
+        run: echo "### ✅ Published to ${{ steps.deployment.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"

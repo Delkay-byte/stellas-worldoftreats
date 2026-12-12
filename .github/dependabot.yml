@@ -1,0 +1,43 @@
+# Dependabot — BloomCore BC-SEC-STD-001 §8 (dependency & supply-chain hygiene)
+#
+# npm: weekly, grouped so routine minors arrive as ONE reviewable PR.
+# github-actions: weekly, and only after 7 days so a hijacked release has time
+# to be reported before it can reach this workflow (supply-chain hardening).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Africa/Accra
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    commit-message:
+      prefix: deps
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ['*']
+    ignore:
+      # Majors are deliberate, human decisions for a live storefront.
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Africa/Accra
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+    labels: [dependencies, security]

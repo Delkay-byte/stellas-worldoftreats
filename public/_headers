@@ -1,0 +1,47 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Cloudflare Pages security headers — Stella's worldoftreats
+#  BloomCore BC-SEC-STD-001 §7 / §8 · OWASP ASVS 5.0 V3.4 · WSTG CONF-07
+#
+#  Cloudflare Pages serves this file as real HTTP response headers.
+#  GitHub Pages DOES NOT read `_headers`, so on the github.io preview the
+#  equivalent protections come from:
+#    • the <meta http-equiv="Content-Security-Policy"> in index.html
+#    • public/security/frame-bust.js (clickjacking)
+#    • GitHub's own `X-Content-Type-Options: nosniff`
+#  Moving to Cloudflare Pages activates everything below with no code change.
+#
+#  Syntax notes (Cloudflare): one value per header line — a line starting with
+#  whitespace is a continuation and gets comma-joined. The CSP is deliberately
+#  on ONE line so no directive is ever merged with another.
+# ─────────────────────────────────────────────────────────────────────────────
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me; frame-src 'self' https://www.google.com https://maps.google.com; frame-ancestors 'none'; manifest-src 'self'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  X-XSS-Protection: 0
+
+# Immutable, content-hashed build assets — safe to cache for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photographs and icons: cache for a day, revalidate afterwards.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The HTML shell must always be revalidated so a new deploy is picked up.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Security support file (keep in sync with /.well-known/security.txt)
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400

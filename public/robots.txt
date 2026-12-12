@@ -1,0 +1,17 @@
+# Stella's worldoftreats — robots.txt
+# https://schema.org/Bakery · Community 22, Tema, Ghana
+#
+# Pre-launch (no custom domain yet): the site is served from a preview URL,
+# so there is no sitemap line to publish. Search engines can still crawl and
+# index every page on the preview host.
+User-agent: *
+Allow: /
+Disallow: /dist/
+
+# ── DOMAIN ACTIVATION (single step, after buying the domain on Cloudflare) ──
+# 1. Set the live origin in src/data/stellas-worldoftreats-data.json:
+#      "seo": { "siteUrl": "https://your-domain.example" }
+#    That switch turns on og:url + <link rel="canonical"> automatically.
+# 2. Uncomment the line below and replace the origin with the same value.
+#
+# Sitemap: https://your-domain.example/sitemap.xml

@@ -1,0 +1,16 @@
+# Code owners — changes to security-critical paths need the maintainer's review.
+#
+# GitHub only enforces this once "Require review from Code Owners" is enabled in
+# Settings → Branches. Until then it is a clear signal, not a hard gate.
+*       @Delkay-byte
+
+# Security posture: identity, headers, CSP, CI gates, dependency policy.
+/.github/            @Delkay-byte
+/SECURITY.md         @Delkay-byte
+/index.html          @Delkay-byte
+/public/_headers     @Delkay-byte
+/src/lib/security.ts @Delkay-byte
+/scripts/            @Delkay-byte
+/vite.config.ts      @Delkay-byte
+/package.json        @Delkay-byte
+/package-lock.json   @Delkay-byte

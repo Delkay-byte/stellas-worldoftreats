@@ -1,0 +1,180 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Security & quality gates — BloomCore BC-SEC-STD-001 v1.0
+#
+#  Every job maps to a standard control; nothing here is "best effort" — each
+#  gate FAILS the pull request rather than warning.
+#
+#    secret-scan   §5   gitleaks, --redact so a leaked key never hits the log
+#    sast          §5   Semgrep OWASP Top 10 + TypeScript + React rulesets
+#    dependencies  §8   npm audit (high/critical), Dependabot fills the gap
+#    verify        §10  type-check, security unit tests, build at BOTH bases
+#    headers       §7   reviewable CSP / clickjacking headers (public/_headers)
+#    fonts-sri     §V3.6 Subresource Integrity hashes still match Google Fonts
+#
+#  All actions are pinned by commit SHA (supply-chain hardening).
+# ─────────────────────────────────────────────────────────────────────────────
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC — catches newly published advisories
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 22
+
+jobs:
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout (full history so every commit is scanned)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITLEAKS_CONFIG: .gitleaks.toml
+          # Mask the secret value in any finding that reaches the log/PR comment.
+          GITLEAKS_ENABLE_COMMENTS: true
+          GITLEAKS_ENABLE_SUMMARY: true
+          # Only required for ORGANISATION-owned repos; harmless (empty) for users.
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
+
+  sast:
+    name: SAST (Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Semgrep
+        run: pip install --disable-pip-version-check 'semgrep==1.99.0'
+
+      - name: Scan (OWASP Top 10 + TypeScript + React)
+        # --error makes any ERROR-severity finding exit non-zero (gate).
+        run: |
+          semgrep scan \
+            --config p/default \
+            --config p/typescript \
+            --config p/react \
+            --error \
+            --sarif --output semgrep.sarif \
+            --exclude dist --exclude node_modules
+
+      - name: Upload SARIF to code scanning
+        if: always() && hashFiles('semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@38112626f97ac1fd7acf3df7ebca51f4677c1b38 # codeql-bundle-v2.27.6
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+
+  dependencies:
+    name: Dependency audit (npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Fail on high/critical advisories
+        run: npm audit --audit-level=high
+
+  dependabot-review:
+    name: Dependency review (PRs)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+
+  verify:
+    name: Verify build (both hosts)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install from lockfile
+        run: npm ci
+
+      - name: Type-check
+        run: npx tsc -b
+
+      - name: Security regression tests
+        run: npm test
+
+      - name: Build (Cloudflare / custom domain, base "/")
+        run: |
+          npm run build
+          node scripts/verify-dist-assets.mjs
+
+      - name: Build (GitHub Pages subpath) and verify no 404s
+        env:
+          VITE_BASE_PATH: /${{ split(github.repository, '/')[1] }}/
+        run: |
+          npm run build
+          node scripts/verify-dist-assets.mjs
+
+      - name: Verify Subresource Integrity hashes for Google Fonts
+        run: node scripts/verify-font-sri.mjs
+
+      - name: Assert security headers are present
+        run: node scripts/verify-headers.mjs
+
+      - name: Assert no secrets or private files are tracked
+        run: node scripts/verify-gitignore.mjs

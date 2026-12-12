@@ -1,0 +1,32 @@
+# gitleaks — secret scanning (BloomCore BC-SEC-STD-001 §5)
+# Docs: https://github.com/gitleaks/gitleaks#configuration
+#
+# gitleaks already knows the default rule pack; this file adds repo-specific
+# allow-lists so the CI gate stays meaningful (a gate people routinely bypass
+# is worse than no gate). CI runs with --redact, so a real finding never prints
+# the secret itself.
+
+title = "Stella's worldoftreats — secret policy"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public contact details, docs placeholders and fixtures"
+paths = [
+  '''^docs/''',
+  '''^README\.md$''',
+  '''^SECURITY\.md$',
+  '''^public/robots\.txt$',
+  '''package-lock\.json$''',
+]
+regexes = [
+  # The shop's own published WhatsApp number and phone links.
+  '''wa\.me/233547120079''',
+  '''tel:233547120079''',
+  '''\+233 54 712 0079''',
+  # Documented placeholders — never real values.
+  '''YOUR-DOMAIN''',
+  '''__FONTS_CSS_SRI__''',
+  '''sha384-[A-Za-z0-9+/]{64}''',
+]
