@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Tests for untrusted persisted-cart validation (BloomCore BC-SEC-STD-001 Â§6).
  *
  * Runs in plain Node via `tsx`, so the real catalogue is imported to get a
@@ -82,6 +82,8 @@ describe('sanitizeStoredCart â€” hostile localStorage payloads', () => {
 
   it('caps the number of lines and normalises the drawer kind', () => {
     const many = Array.from({ length: 500 }, () => ({ treatId: realId, qty: 1 }))
+    /* A hostile *string* in the `kind` slot must be discarded, never rendered. */
+    // nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag — fixture data, not rendered
     const cart = sanitizeStoredCart({ lines: many, kind: '<script>alert(1)</script>' })
     assert.ok(cart.lines.length <= 40)
     assert.equal(cart.kind, 'order')

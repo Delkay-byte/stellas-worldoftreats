@@ -82,6 +82,7 @@ if (!/name="referrer" content="strict-origin-when-cross-origin"/.test(html)) {
 }
 
 /** No inline <script> with code — the strict CSP would block it anyway. */
+// nosemgrep: javascript.lang.security.audit.unknown-value-with-script-tag — builds no HTML, only counts matches
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].filter(
   (match) => match[1].trim().length > 0,
 )

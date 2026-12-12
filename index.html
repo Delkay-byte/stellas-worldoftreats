@@ -97,8 +97,12 @@
     <!-- Editorial display serif + clean UI sans. Swappable in one place.
          SUBRESOURCE INTEGRITY: Google Fonts returns UA-specific CSS (Chrome/
          Firefox vs Safari/iOS), so a single hash would break fonts on iOS. The
-         three hashes below are pinned per UA family by .github/workflows/
-         security.yml, which re-verifies them on every push and PR. -->
+         three hashes on the stylesheet below are pinned per UA family and
+         re-verified against the live CDN by scripts/verify-font-sri.mjs in CI
+         (.github/workflows/security.yml). -->
+    <!-- semgrep-ignore: html.security.audit.missing-integrity — preconnect hints
+         cost one DNS/TCP handshake, load no content and execute nothing.
+         BC-REASON=preconnect-only BC-OWNER=Delkay-byte BC-EXPIRES=2027-01-01 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

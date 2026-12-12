@@ -5,6 +5,10 @@
 # allow-lists so the CI gate stays meaningful (a gate people routinely bypass
 # is worse than no gate). CI runs with --redact, so a real finding never prints
 # the secret itself.
+#
+# NOTE: every array element ends with a comma. TOML rejects a multiline array
+# without them ("array elements must be separated by commas"), which fails the
+# whole secret-scan job before it scans anything.
 
 title = "Stella's worldoftreats — secret policy"
 
@@ -16,17 +20,16 @@ description = "Public contact details, docs placeholders and fixtures"
 paths = [
   '''^docs/''',
   '''^README\.md$''',
-  '''^SECURITY\.md$',
-  '''^public/robots\.txt$',
+  '''^SECURITY\.md$''',
+  '''^public/robots\.txt$''',
   '''package-lock\.json$''',
 ]
 regexes = [
-  # The shop's own published WhatsApp number and phone links.
+  # The shop's own published WhatsApp number and phone links — deliberately public.
   '''wa\.me/233547120079''',
   '''tel:233547120079''',
   '''\+233 54 712 0079''',
-  # Documented placeholders — never real values.
+  # Documented placeholders and public SRI hashes — never real values.
   '''YOUR-DOMAIN''',
-  '''__FONTS_CSS_SRI__''',
   '''sha384-[A-Za-z0-9+/]{64}''',
 ]
