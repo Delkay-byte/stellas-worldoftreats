@@ -77,9 +77,10 @@ for (const js of jsFiles) {
 
 /* ── 3. Link previews must be absolute (crawlers do not run JavaScript) ───── */
 const indexHtml = readFileSync(resolve(dist, 'index.html'), 'utf8')
+const metaTags = [...indexHtml.matchAll(/<meta[^>]+(?:property|name)="([^"]+)"[^>]*>/g)]
 const metaContent = (key) => {
-  const tag = indexHtml.match(new RegExp(`<meta[^>]+(?:property|name)="${key}"[^>]*>`))
-  return tag?.[0]?.match(/content="([^"]*)"/)?.[1] ?? ''
+  const tag = metaTags.find((match) => match[1] === key)?.[0] ?? ''
+  return tag.match(/content="([^"]*)"/)?.[1] ?? ''
 }
 for (const key of ['og:image', 'twitter:image', 'og:url']) {
   const value = metaContent(key)
