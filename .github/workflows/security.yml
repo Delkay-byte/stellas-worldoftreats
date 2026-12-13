@@ -53,18 +53,17 @@ jobs:
       - name: Install gitleaks
         env:
           GITLEAKS_VERSION: 8.24.3
-          GITLEAKS_SHA256: ${{ vars.GITLEAKS_SHA256 }}
+          GITLEAKS_SHA256: 9991e0b2903da4c8f6122b5c3186448b927a5da4deef1fe45271c3793f4ee29c
         run: |
           set -euo pipefail
           url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           curl --fail --silent --show-error --location "$url" -o /tmp/gitleaks.tar.gz
           actual="$(sha256sum /tmp/gitleaks.tar.gz | cut -d' ' -f1)"
           echo "gitleaks $GITLEAKS_VERSION sha256: $actual"
-          # Pinned by checksum. If the release asset is re-published (a
-          # supply-chain signal, not a nuisance) this fails closed and the
-          # printed value above must be reviewed before the checksum is
-          # updated in repo settings -> Variables.
-          if [ -n "${GITLEAKS_SHA256:-}" ] && [ "$actual" != "$GITLEAKS_SHA256" ]; then
+          # Version and SHA-256 are pinned together. A re-published release
+          # asset is a supply-chain signal: the step fails closed. To upgrade,
+          # review the printed digest and change both values in one commit.
+          if [ "$actual" != "$GITLEAKS_SHA256" ]; then
             echo "::error::gitleaks archive checksum mismatch (expected $GITLEAKS_SHA256)"
             exit 1
           fi
