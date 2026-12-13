@@ -48,10 +48,6 @@ function upsertMeta(attr: 'name' | 'property', key: string, content: string): vo
   el.setAttribute('content', content)
 }
 
-function dropMeta(attr: 'name' | 'property', key: string): void {
-  document.head.querySelector(`meta[${attr}="${key}"]`)?.remove()
-}
-
 function upsertLink(rel: string, href: string): void {
   let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`)
   if (!el) {
@@ -142,13 +138,14 @@ export function SeoHead() {
     upsertMeta('name', 'twitter:image', image)
     upsertMeta('name', 'twitter:image:alt', SEO.shareImageAlt)
 
-    /* Domain switch: canonical + og:url appear only when `seo.siteUrl` is set. */
+    /* Domain switch: canonical appears only when `seo.siteUrl` is set. The
+       absolute og:url lives in the static HTML (injected from brand.websiteUrl),
+       so it is left untouched here rather than dropped. */
     const siteUrl = SEO.siteUrl.trim()
     if (siteUrl) {
       upsertMeta('property', 'og:url', siteUrl)
       upsertLink('canonical', siteUrl)
     } else {
-      dropMeta('property', 'og:url')
       dropLink('canonical')
     }
 

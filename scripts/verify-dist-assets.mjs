@@ -75,7 +75,27 @@ for (const js of jsFiles) {
   }
 }
 
-/* ── 3. Required outputs ──────────────────────────────────────────────────── */
+/* ── 3. Link previews must be absolute (crawlers do not run JavaScript) ───── */
+const indexHtml = readFileSync(resolve(dist, 'index.html'), 'utf8')
+const metaContent = (key) => {
+  const tag = indexHtml.match(new RegExp(`<meta[^>]+(?:property|name)="${key}"[^>]*>`))
+  return tag?.[0]?.match(/content="([^"]*)"/)?.[1] ?? ''
+}
+for (const key of ['og:image', 'twitter:image', 'og:url']) {
+  const value = metaContent(key)
+  if (!value) {
+    problems.push(`index.html: ${key} is missing`)
+  } else if (!/^https:\/\//.test(value)) {
+    problems.push(`index.html: ${key}="${value}" is not an absolute https URL`)
+  }
+}
+const ogImage = metaContent('og:image')
+if (/^https:\/\//.test(ogImage)) {
+  const file = ogImage.split('/').pop()
+  if (!existsSync(resolve(dist, 'images', file))) problems.push(`index.html: og:image ${ogImage} has no dist/images/${file}`)
+}
+
+/* ── 4. Required outputs ──────────────────────────────────────────────────── */
 for (const required of ['index.html', '404.html', 'qr/index.html', 'robots.txt', '.well-known/security.txt', '_headers']) {
   if (!existsSync(resolve(dist, required))) problems.push(`required output missing: dist/${required}`)
 }

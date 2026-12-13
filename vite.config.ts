@@ -17,6 +17,23 @@ import tailwindcss from '@tailwindcss/vite'
 const base = process.env.VITE_BASE_PATH || '/'
 
 /**
+ * Absolute public origin for link previews, taken from the same JSON value
+ * that feeds the QR code (`brand.websiteUrl`). Crawlers such as WhatsApp and
+ * Telegram never run JavaScript, so og:image / twitter:image / og:url must be
+ * absolute in the static HTML. Empty when the JSON value is missing or not
+ * https; `%SITE_URL%` then falls back to the base path.
+ */
+const siteUrl = (() => {
+  try {
+    const data = JSON.parse(readFileSync(resolve(process.cwd(), 'src/data/stellas-worldoftreats-data.json'), 'utf8'))
+    const value = String(data?.brand?.websiteUrl ?? '').trim()
+    return /^https:\/\/[a-z0-9.-]+/i.test(value) ? value.replace(/\/+$/, '') + '/' : ''
+  } catch {
+    return ''
+  }
+})()
+
+/**
  * Resolve the two hard-coded root-relative paths in `index.html` against the
  * base. Vite rewrites asset URLs it can see in the HTML, but these live in
  * `meta` `content` attributes and a `<link>` href it does not touch, so an
@@ -31,8 +48,10 @@ function htmlBaseUrls(): Plugin {
    * through Vite's index.html pipeline. Already-based URLs are preserved.
    */
   const rewrite = (html: string) => {
-    if (!base || base === '/') return html
-    return html.replace(/(href|content|src)="\/(?!\/)([^"]*)"/g, (match, attr, path) => {
+    /* %SITE_URL% is absolute already; resolve it before the base pass. */
+    const withSite = html.replaceAll('%SITE_URL%', siteUrl || base)
+    if (!base || base === '/') return withSite
+    return withSite.replace(/(href|content|src)="\/(?!\/)([^"]*)"/g, (match, attr, path) => {
       if (path.startsWith(base.replace(/^\//, ''))) return match // already based
       return `${attr}="${base}${path}"`
     })
