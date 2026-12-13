@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ArrowUp, Check } from 'lucide-react'
 import { Navbar } from './components/Navbar'
 import { MobileBottomNav } from './components/MobileBottomNav'
@@ -17,8 +17,6 @@ import { SeoHead } from './components/SeoHead'
 import { StoreProvider, useStore } from './store/StoreContext'
 import { useActiveSection, useRevealObserver } from './hooks/useReveal'
 import { useFloatingControlClearance } from './hooks/useFloatingControlClearance'
-
-const QRCodePage = lazy(() => import('./components/QRCodePage'))
 
 /**
  * Scroll acts, in the order the reference film plays them:
@@ -195,31 +193,7 @@ function scrollToId(id: string, behavior?: ScrollBehavior) {
   }
 }
 
-function isQRCodePage() {
-  return /^\/qr\/?$/.test(window.location.pathname) || window.location.hash === '#qr'
-}
-
 export default function App() {
-  const [qrPage, setQrPage] = useState(isQRCodePage)
-
-  useEffect(() => {
-    const syncRoute = () => setQrPage(isQRCodePage())
-    window.addEventListener('hashchange', syncRoute)
-    window.addEventListener('popstate', syncRoute)
-    return () => {
-      window.removeEventListener('hashchange', syncRoute)
-      window.removeEventListener('popstate', syncRoute)
-    }
-  }, [])
-
-  if (qrPage) {
-    return (
-      <Suspense fallback={<div className="grid min-h-dvh place-items-center text-sm text-ink-soft">Opening the QR page…</div>}>
-        <QRCodePage />
-      </Suspense>
-    )
-  }
-
   return (
     <StoreProvider>
       <Storefront />

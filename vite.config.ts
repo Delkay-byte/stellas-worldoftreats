@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -62,20 +62,12 @@ function htmlBaseUrls(): Plugin {
        and `href="/src/main.tsx"` is re-pointed by then. */
     transformIndexHtml: { order: 'post', handler: (html) => rewrite(html) },
     /** Vite only passes index.html through transformIndexHtml, so handle the
-       standalone pages emitted from public/ here. */
+       standalone fallback page emitted from public/ here. */
     async closeBundle() {
       const cwd = process.cwd()
       const dist = resolve(cwd, 'dist')
 
-      /* qr/index.html lives outside public/ (Vite would otherwise treat
-         "qr" as a multi-page entry); copy it in after the bundle. */
-      const qrSrc = resolve(cwd, 'qr/index.html')
-      if (existsSync(qrSrc)) {
-        mkdirSync(resolve(dist, 'qr'), { recursive: true })
-        writeFileSync(resolve(dist, 'qr/index.html'), readFileSync(qrSrc, 'utf8'), 'utf8')
-      }
-
-      for (const file of ['404.html', 'qr/index.html']) {
+      for (const file of ['404.html']) {
         const full = resolve(dist, file)
         if (!existsSync(full)) continue
         /* Rewrite absolute URLs, and tell the SPA fallback where the app root

@@ -96,7 +96,7 @@ if (/^https:\/\//.test(ogImage)) {
 }
 
 /* ── 4. Required outputs ──────────────────────────────────────────────────── */
-for (const required of ['index.html', '404.html', 'qr/index.html', 'robots.txt', '.well-known/security.txt', '_headers']) {
+for (const required of ['index.html', '404.html', 'robots.txt', '.well-known/security.txt', '_headers']) {
   if (!existsSync(resolve(dist, required))) problems.push(`required output missing: dist/${required}`)
 }
 

@@ -1,4 +1,4 @@
-import { Camera, MapPin, Music2, Phone, QrCode } from 'lucide-react'
+import { Camera, MapPin, Music2, Phone } from 'lucide-react'
 import { BrandMark } from './BrandMark'
 import { WhatsAppGlyph } from './Navbar'
 import {
@@ -13,8 +13,6 @@ import {
 } from '../data/bakeryData'
 import { safeUrl } from '../lib/security'
 
-/** Vite base: `/` on Cloudflare, `/<repo>/` on GitHub Pages. */
-const BASE = import.meta.env.BASE_URL
 import { useStore } from '../store/StoreContext'
 
 /**
@@ -87,15 +85,6 @@ export function Footer() {
                 >
                   Your basket
                 </button>
-              </li>
-              <li>
-                <a
-                  href={`${BASE}#qr`}
-                  className="flex min-h-12 items-center gap-2 text-[13.5px] text-cream/70 transition-colors hover:text-cream"
-                >
-                  <QrCode className="h-4 w-4" aria-hidden />
-                  Website QR code
-                </a>
               </li>
             </ul>
           </nav>
