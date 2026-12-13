@@ -4,8 +4,39 @@ import { ArrowUpRight, Gift, Sparkles, X } from 'lucide-react'
 import { BRAND, PROMO, formatGHS, waLink } from '../data/bakeryData'
 import { activeCatalogItems } from '../data/storeConfig'
 import { useFloatingControlClearance } from '../hooks/useFloatingControlClearance'
+import { nextCycleIndex } from '../lib/promoCycle'
 
 const DISMISSED_KEY = 'stellas-christmas-promo-dismissed'
+const IMAGE_INDEX_KEY = 'stellas-christmas-promo-image'
+
+/**
+ * One promotional product photo per page load, advancing through the pool so
+ * a reload always shows a different treat. Falls back to the campaign image.
+ */
+function usePromoImage(items: { image: string; alt: string }[]): { src: string; alt: string } {
+  const pool = useMemo(
+    () => (items.length > 0 ? items : [{ image: PROMO.image, alt: PROMO.imageAlt }]),
+    [items],
+  )
+  /* Read once per mount; the write is deferred so render stays side-effect free. */
+  const [index] = useState(() => {
+    try {
+      const stored = Number(window.sessionStorage.getItem(IMAGE_INDEX_KEY))
+      return nextCycleIndex(pool.length, Number.isFinite(stored) ? stored : -1)
+    } catch {
+      return 0
+    }
+  })
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(IMAGE_INDEX_KEY, String(index))
+    } catch {
+      // Rotation is cosmetic; the first image is still correct.
+    }
+  }, [index])
+  const chosen = pool[index] ?? pool[0]
+  return { src: chosen.image, alt: chosen.alt }
+}
 
 function SantaSeal() {
   return (
@@ -40,6 +71,11 @@ export function PromoSpotlight() {
   const reduce = useReducedMotion()
   const closeRef = useRef<HTMLButtonElement>(null)
   const items = useMemo(() => activeCatalogItems().filter((item) => item.isPromo), [])
+  const promoImages = useMemo(
+    () => items.map((item) => ({ image: item.image.url, alt: item.image.alt })),
+    [items],
+  )
+  const promoImage = usePromoImage(promoImages)
   const dockClear = useFloatingControlClearance(mode === 'pill', 'promo')
 
   /* The hero owns the first screenful of the viewport; a floating badge there
@@ -154,8 +190,8 @@ export function PromoSpotlight() {
 
               <div className="relative min-h-[220px] overflow-hidden bg-shell md:min-h-[490px]">
                 <img
-                  src={PROMO.image}
-                  alt={PROMO.imageAlt}
+                  src={promoImage.src}
+                  alt={promoImage.alt}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-ink/5" />
