@@ -52,6 +52,39 @@ function head(html) {
   return m ? m[1] : html
 }
 
+/** Literal delimiters, kept separate from any computed value. */
+const OPEN_TAG = '<script'
+const OPEN_TAG_LENGTH = '<script'.length
+const CLOSE_TAG = '</script'
+const TAG_END = '>'
+const SRC_ATTR = /\bsrc\s*=/i
+
+/**
+ * Find opening tags with a non-empty body and no src attribute — i.e. code
+ * that will execute inline. Pure index/slice scanning; nothing is constructed
+ * from untrusted input and no markup is ever generated.
+ */
+function findInlineScriptTags(html) {
+  const lower = html.toLowerCase()
+  const found = []
+  let from = 0
+  while (from < lower.length) {
+    const open = lower.indexOf(OPEN_TAG, from)
+    if (open === -1) break
+    const close = lower.indexOf(TAG_END, open + OPEN_TAG_LENGTH)
+    if (close === -1) break
+    const tag = html.slice(open, close + 1)
+    if (!SRC_ATTR.test(tag)) {
+      const bodyEnd = lower.indexOf(CLOSE_TAG, close + 1)
+      if (bodyEnd !== -1 && html.slice(close + 1, bodyEnd).trim().length > 0) {
+        found.push(tag)
+      }
+    }
+    from = close + 1
+  }
+  return found
+}
+
 console.log(`\nAuthorised audit of ${BASE}\n`)
 
 // ---------------------------------------------------------------- 1. availability
@@ -73,13 +106,20 @@ const h = head(home.body)
  * matching closing quote, and don't let the character class decide where the
  * value ends — `[^"']*` stops at the first apostrophe and truncates the policy
  * to `default-src `.
+ *
+ * The attribute name is only compared; it is never interpolated into a regex.
  */
+const ATTR_TOKEN = /([\w:-]+)=(["'])/gi
+
 function attr(tag, name) {
-  const open = new RegExp(`\\s${name}=(["'])`, 'i').exec(tag)
-  if (!open) return null
-  const start = open.index + open[0].length
-  const close = tag.indexOf(open[1], start)
-  return close === -1 ? null : tag.slice(start, close)
+  ATTR_TOKEN.lastIndex = 0
+  for (let m = ATTR_TOKEN.exec(tag); m !== null; m = ATTR_TOKEN.exec(tag)) {
+    if (m[1].toLowerCase() !== name.toLowerCase()) continue
+    const start = m.index + m[0].length
+    const close = tag.indexOf(m[2], start)
+    return close === -1 ? null : tag.slice(start, close)
+  }
+  return null
 }
 // The tag spans several lines and declares content= before http-equiv=, so a
 // single-line regex either misses it or truncates the policy. Parse the tag,
@@ -115,10 +155,12 @@ if (cspTag && cspContent) {
     'CSP connect-src is not a wildcard',
   )
   // No inline scripts or inline event handlers may survive this policy.
-  const inlineScripts = [...home.body.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].filter(
-    (m) => m[1].trim().length > 0,
+  const inlineScriptTags = findInlineScriptTags(home.body)
+  check(
+    inlineScriptTags.length === 0,
+    'no inline script tags in the served HTML',
+    `${inlineScriptTags.length} found`,
   )
-  check(inlineScripts.length === 0, 'no inline <script> blocks in the served HTML', `${inlineScripts.length} found`)
   const inlineHandlers = [...home.body.matchAll(/\son(?:click|load|error|mouseover)\s*=/gi)]
   check(inlineHandlers.length === 0, 'no inline on* event handlers', `${inlineHandlers.length} found`)
 }
