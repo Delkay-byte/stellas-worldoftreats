@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, Gift, Sparkles, X } from 'lucide-react'
 import { BRAND, PROMO, formatGHS, waLink } from '../data/bakeryData'
-import { activeCatalogItems } from '../data/storeConfig'
+import { activeCatalogItems, assetUrl } from '../data/storeConfig'
 import { useFloatingControlClearance } from '../hooks/useFloatingControlClearance'
 import { nextCycleIndex } from '../lib/promoCycle'
 
@@ -72,7 +72,7 @@ export function PromoSpotlight() {
   const closeRef = useRef<HTMLButtonElement>(null)
   const items = useMemo(() => activeCatalogItems().filter((item) => item.isPromo), [])
   const promoImages = useMemo(
-    () => items.map((item) => ({ image: item.image.url, alt: item.image.alt })),
+    () => items.map((item) => ({ image: assetUrl(item.image.url), alt: item.image.alt })),
     [items],
   )
   const promoImage = usePromoImage(promoImages)
