@@ -104,7 +104,18 @@ export function OrderDrawer() {
     }
   }
 
-  const message = useMemo(() => buildOrderMessage(lines, details), [lines, details])
+  const delivery = BUSINESS.deliveryFee > 0 ? BUSINESS.deliveryFee : 0
+  const estimate = totals.subtotal + delivery
+  const message = useMemo(
+    () =>
+      buildOrderMessage(lines, details, {
+        subtotal: totals.subtotal,
+        saved: totals.saved,
+        deliveryFee: delivery,
+        total: estimate,
+      }),
+    [lines, details, totals, delivery, estimate],
+  )
   /* Sanitised + scheme/host-validated; undefined disables the send action. */
   const waHref = waLink(message)
 
@@ -133,8 +144,6 @@ export function OrderDrawer() {
     }
   }
 
-  const delivery = BUSINESS.deliveryFee > 0 ? BUSINESS.deliveryFee : 0
-  const estimate = totals.subtotal + delivery
   const empty = lines.length === 0
   /* Disabled when the basket is empty OR the link failed validation. */
   const sendDisabled = empty || !waHref

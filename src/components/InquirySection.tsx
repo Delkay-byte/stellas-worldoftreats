@@ -229,7 +229,7 @@ export function InquirySection() {
                 </datalist>
               </FormField>
               <p className="sm:col-span-2 -mt-1 text-[11.5px] leading-relaxed text-ink-soft">
-                <span className="font-medium text-ink">Free delivery in {BUSINESS.freeDeliveryZone}.</span>{' '}
+                <span className="font-medium text-ink">Free delivery within Community 22.</span>{' '}
                 {BUSINESS.deliveryNote} {DELIVERY.notes}
               </p>
 

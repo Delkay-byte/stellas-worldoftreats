@@ -24,7 +24,10 @@ const orangeEntremet = '/images/orange-entremet.jpg' // unsplash/1621303837174-8
 const sprinkleCake = '/images/funfetti-rainbow-cake.jpg' // pexels photo 11753327
 const berryCelebrationCake = '/images/hero-celebration-cake.jpg' // unsplash/1535141192574-5d4897c12636
 const sliceBox = '/images/pexels-slice-box.jpg' // Pexels photo 3298637
-const tieredCake = '/images/tiered-wedding-cake.jpg' // unsplash/1519225421980-715cb0215aed
+const giftSliceBox = '/images/slice-box.jpg' // boxed assorted slices + brownies
+const chocolateSlice = '/images/choc-slice-drizzle.jpg' // Pexels photo 24247232
+const berryCreamSlice = '/images/berry-cream-slice.jpg' // Pexels photo 96431
+const tieredCake = '/images/modern-celebration-cake.jpg' // pexels photo 5121948 — replaces watermarked unsplash/1519225421980
 const modernCelebrationCake = '/images/modern-celebration-cake.jpg' // pexels photo 5121948
 
 /* ── Cupcakes ───────────────────────────────────────────────────────────── */
@@ -35,6 +38,7 @@ const cupcakeTray = '/images/cupcake-tray.jpg' // pexels photo 11128671
 
 /* ── Small chops ────────────────────────────────────────────────────────── */
 const fingerFoodPlatter = '/images/hero-finger-food.jpg' // unsplash/s1oeDawprxI
+const friedPlatter = '/images/fried-platter-1.jpg' // Pexels 3993187
 const samosa = '/images/hero-samosa.jpg' // unsplash/1601050690597-df0568f70950
 const samosaBites = '/images/samosa-bites.jpg' // unsplash/1600628421055-4d30de868b8f
 const chickenSkewers = '/images/pexels-chicken-skewers.jpg' // Pexels photo 106343
@@ -57,6 +61,7 @@ import { assetUrl } from '../../data/storeConfig'
 const PHOTOS = {
   chocolateCake,
   fingerFoodPlatter,
+  friedPlatter,
   vanillaBerryCake,
   carrotCake,
   orangeEntremet,
@@ -65,6 +70,9 @@ const PHOTOS = {
   sprinkleCake,
   vanillaCupcakes,
   sliceBox,
+  giftSliceBox,
+  chocolateSlice,
+  berryCreamSlice,
   berryCupcake,
   cupcakeTray,
   samosaBites,

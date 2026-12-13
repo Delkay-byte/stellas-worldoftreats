@@ -3,8 +3,13 @@ import { ArrowUpRight, Check, Copy, MapPin } from 'lucide-react'
 import { LOCATION } from '../data/bakeryData'
 
 const coordinates = `${LOCATION.latitude},${LOCATION.longitude}`
-const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coordinates}`
-const mapEmbedUrl = `https://maps.google.com/maps?q=${coordinates}&z=16&output=embed`
+/* Street-level view: the pin, the surrounding streets and the entrance.
+   18 keeps usable context; 19+ starts to lose navigation landmarks. */
+const MAP_ZOOM = 18
+const markerQuery = `${coordinates} (Stella's World of Treats)`
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coordinates}&travelmode=driving`
+const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(markerQuery)}&z=${MAP_ZOOM}&output=embed`
+const openInMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(LOCATION.plusCode)}`
 
 export function LocationSection() {
   const [copied, setCopied] = useState(false)
@@ -37,7 +42,8 @@ export function LocationSection() {
             </h2>
           </div>
           <p className="max-w-md text-[13.5px] leading-relaxed text-ink-soft">
-            Find Stella&apos;s kitchen in Community 22, or check your delivery fee before placing an order.
+            Visit Stella&apos;s World of Treats in Community 22, Tema. Check your delivery fee before
+            placing an order.
           </p>
         </div>
 
@@ -64,7 +70,7 @@ export function LocationSection() {
 
             <div className="mt-6 space-y-3 rounded-[1rem] border border-line bg-canvas/75 p-4">
               <p className="text-[14px] font-semibold leading-relaxed text-ink">
-                Free delivery within Community 22, Tema
+                Based in Community 22, Tema. Enjoy free delivery within Community 22.
               </p>
               <p className="text-[13px] leading-relaxed text-ink-soft">
                 A location-based delivery fee applies outside Community 22. Stella confirms the exact fee on WhatsApp.
@@ -77,7 +83,16 @@ export function LocationSection() {
               rel="noopener noreferrer"
               className="btn btn-primary mt-6 w-full sm:w-auto"
             >
-              Get Directions on Google Maps
+              Get Directions
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
+            </a>
+            <a
+              href={openInMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost mt-2 w-full sm:w-auto"
+            >
+              Open {LOCATION.plusCode} in Google Maps
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.8} />
             </a>
             <button

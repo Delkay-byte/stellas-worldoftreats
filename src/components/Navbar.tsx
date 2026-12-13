@@ -3,7 +3,6 @@ import { CakeSlice, Gift, Menu, Phone, X } from 'lucide-react'
 import { BrandMark } from './BrandMark'
 import {
   BRAND,
-  BUSINESS,
   NAV_LINKS,
   PROMO,
   QUICK_HELLO_MESSAGE,
@@ -114,7 +113,6 @@ export function Navbar({ activeSection }: NavbarProps) {
           <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-6 px-8 py-1.5 lg:px-12">
             <p className="type-eyebrow text-[9px] text-brass">{PROMO.label}</p>
             <p className="flex-1 truncate text-center text-[11.5px] text-cream/75">{PROMO.blurb}</p>
-            <p className="text-[11px] text-cream/55">{BUSINESS.freeDeliveryZone}</p>
           </div>
         </div>
       )}

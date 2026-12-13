@@ -83,9 +83,11 @@ describe('waLink: crafted payloads cannot break out of the text parameter', () =
     }
   })
 
-  it('strips control characters (incl. CR/LF header-splitting attempts)', () => {    const text = waText(waLink(SHOP, 'Hello\u0000\u0001\u0007\r\nSet-Cookie: x=1\u001b[31m'))
+  it('strips control characters but keeps intentional line breaks', () => {
+    const text = waText(waLink(SHOP, 'Hello\u0000\u0001\u0007\r\nSet-Cookie: x=1\u001b[31m'))
     assert.ok(!/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(text), 'no control chars')
-    assert.ok(!text.includes('\r') && !text.includes('\n'), 'no line breaks')
+    assert.ok(!text.includes('\r'), 'CR cannot split header-style lines')
+    assert.ok(text.includes('\n'), 'the LF between message lines survives')
     assert.ok(text.startsWith('Hello'), 'readable content preserved')
   })
 

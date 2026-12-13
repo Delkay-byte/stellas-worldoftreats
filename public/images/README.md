@@ -20,6 +20,20 @@ campaign images Stella supplied. The logo is Stella's supplied asset.
 | `xmas-classic-basket.jpg` | Stella's supplied Christmas basket promo |
 | `xmas-premium-basket.jpg` | Stella's supplied Christmas basket promo |
 | `xmas-collection-hero.jpg` | Legacy supplied image crop; not used by the storefront |
+| `wedding-tier-white.jpg` | Pexels photo `30321890` |
+| `celebration-cake-stand.jpg` | Pexels photo `8245689` |
+| `fried-platter-1.jpg` | Pexels photo `3993187` |
+| `fried-platter-2.jpg` | Pexels photo `38928688` |
+| `cupcake-box.jpg` | Pexels photo `20030879` |
+| `celebration-gold-stand.jpg` | Pexels photo `10891147` |
+| `celebration-pink-white.jpg` | Pexels photo `9405269` |
+| `berry-cream-slice.jpg` | Pexels photo `96431` |
+| `choc-slice-drizzle.jpg` | Pexels photo `24247232` |
+| `buttercream-swirls.jpg` | Pexels photo `8311520` |
+| `slice-box.jpg` | Pexels photo `3298637` (gift-box variant) |
+| `berry-cupcake.jpg` | Unsplash photo `1519869325930-281384150729` |
+| `sprinkle-cake.jpg` | Local licensed photograph |
+| `carrot-cake.jpg` | Local licensed photograph |
 
 ## Swapping in Stella's real bake photos
 

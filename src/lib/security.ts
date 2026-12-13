@@ -32,6 +32,12 @@ export const ALLOWED_EXTERNAL_HOSTS = [
   'maps.google.com',
   'maps.app.goo.gl',
   'www.facebook.com', // Facebook sharer / developer tools in docs only
+  /* The bakery's own origins: the live GitHub Pages review site and the
+     domain reserved for launch. Centralised here so a future domain only
+     needs editing in the JSON brand config plus this list. */
+  'delkay-byte.github.io',
+  'stellasworldoftreats.com',
+  'www.stellasworldoftreats.com',
 ] as const
 
 /** Character budgets for every customer-entered field (see `FIELD_LIMITS`). */
@@ -116,6 +122,27 @@ export function sanitizeDate(value: unknown): string {
  */
 export function sanitizeAttribute(value: unknown, limit = 64): string {
   return sanitizeText(value, limit).replace(/["'\\[\]()<>{}$`]/g, '')
+}
+
+/**
+ * Normalise a multi-line outbound message (WhatsApp text).
+ *
+ * Same character strip as `sanitizeText`, but line breaks are the point of an
+ * order slip, so LF survives: CR/CRLF become LF, other controls and bidi
+ * overrides are removed, blank runs collapse to one empty line, each line is
+ * trimmed, and the whole message is capped. The result is still inert: it only
+ * ever reaches WhatsApp via `encodeURIComponent`.
+ */
+export function sanitizeMessageText(value: unknown, limit: number): string {
+  if (typeof value !== 'string') return ''
+  const clean = stripControlChars(value.replace(/\r\n?/g, '\n'))
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+  if (!Number.isFinite(limit) || limit <= 0) return ''
+  return Array.from(clean).slice(0, Math.floor(limit)).join('').trim()
 }
 
 export type SafeUrlResult = { ok: true; href: string } | { ok: false; reason: string }
@@ -203,6 +230,6 @@ export function isSafeHref(value: unknown): boolean {
 export function waLink(phoneDigits: string, message: string, limit: number = FIELD_LIMITS.message): string {
   const phone = String(phoneDigits).replace(/[^\d]/g, '')
   if (!/^\d{8,15}$/.test(phone)) throw new Error('waLink: phone number is not valid E.164 digits')
-  const text = sanitizeText(message, limit)
+  const text = sanitizeMessageText(message, limit)
   return `https://wa.me/${phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 }

@@ -8,6 +8,8 @@ export default function QRCodePage() {
   const [qrImage, setQrImage] = useState<string | null>(null)
   const [qrError, setQrError] = useState(false)
   const [copyMessage, setCopyMessage] = useState('')
+  /* One source of truth: the destination shown is the destination encoded. */
+  const destinationLabel = BRAND.websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
   useEffect(() => {
     let active = true
@@ -152,9 +154,8 @@ export default function QRCodePage() {
             rel="noopener noreferrer"
             className="mt-4 block break-all text-center text-[14px] font-semibold text-ink underline decoration-caramel/50 underline-offset-4"
           >
-            stellasworldoftreats.com
-          </a>
-          <p className="mt-2 text-center text-[11px] text-ink-soft">Point your phone camera at the code</p>
+            {destinationLabel}
+          </a>          <p className="mt-2 text-center text-[11px] text-ink-soft">Point your phone camera at the code</p>
 
           {qrImage && (
             <a

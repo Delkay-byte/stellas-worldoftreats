@@ -81,7 +81,7 @@ export function EventsSection({ onInquire }: { onInquire: () => void }) {
             <div className="reveal relative aspect-[4/3.6] overflow-hidden rounded-[1.4rem] rounded-tl-[9rem] md:aspect-[4/3.2]">
               <img
                 src={PHOTOS.tieredCake}
-                alt="White tiered celebration cake decorated with fresh berries"
+                alt="Whole carrot celebration cake finished with cream cheese frosting"
                 width={1200}
                 height={1500}
                 loading="lazy"

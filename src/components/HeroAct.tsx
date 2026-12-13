@@ -1,6 +1,8 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
+  animate,
   motion,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -10,7 +12,7 @@ import {
   type MotionValue,
 } from 'framer-motion'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { BRAND, BUSINESS, HERO, formatGHS, getTreat } from '../data/bakeryData'
+import { BRAND, HERO, formatGHS, getTreat } from '../data/bakeryData'
 import { useStore } from '../store/StoreContext'
 
 /**
@@ -46,50 +48,97 @@ export function HeroAct() {
   })
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 32, mass: 0.35 })
 
+  /* ── Auto-advance ─────────────────────────────────────────────────────────
+     One shared state: `auto` is merged into `combined` with max(). Scroll
+     always wins, so the auto pass can never fight the scroll-driven beats.
+     A single timer walks 0 → 0.5 → 0.85 every 5s, stops for good once the
+     visitor scrolls, pauses while the tab is hidden, and is skipped entirely
+     under prefers-reduced-motion. */
+  const auto = useMotionValue(0)
+  const combined = useTransform([progress, auto], ([p, a]) =>
+    Math.max(p as number, a as number),
+  )
+
+  useEffect(() => {
+    if (reduce) return
+    const targets = [0.5, 0.85]
+    let step = 0
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let controls: ReturnType<typeof animate> | undefined
+    let stopped = false
+    const stop = () => {
+      stopped = true
+      if (timer) clearTimeout(timer)
+      controls?.stop()
+    }
+    const tick = () => {
+      if (stopped) return
+      if (document.hidden) {
+        timer = setTimeout(tick, 5000)
+        return
+      }
+      const to = targets[step]
+      step += 1
+      controls = animate(auto, to, { duration: 1.4, ease: [0.22, 1, 0.36, 1] })
+      const next = HERO.stages[(step + 1) % HERO.stages.length]
+      if (next) new Image().src = next.image.url // preload the next beat
+      if (step < targets.length) timer = setTimeout(tick, 5000)
+    }
+    timer = setTimeout(tick, 5000)
+    const onScroll = () => {
+      if (window.scrollY > 24) stop()
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      stop()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [reduce, auto])
+
   /* ── Copy beats ───────────────────────────────────────────────────────── */
   const copy1: StageStyle = {
-    opacity: useTransform(progress, [0.24, 0.34], [1, 0]),
-    y: useTransform(progress, [0, 0.34], ['0%', '-7%']),
+    opacity: useTransform(combined, [0.24, 0.34], [1, 0]),
+    y: useTransform(combined, [0, 0.34], ['0%', '-7%']),
   }
   const copy2: StageStyle = {
-    opacity: useTransform(progress, [0.3, 0.4, 0.6, 0.7], [0, 1, 1, 0]),
-    y: useTransform(progress, [0.3, 0.4, 0.6, 0.7], ['7%', '0%', '0%', '-7%']),
+    opacity: useTransform(combined, [0.3, 0.4, 0.6, 0.7], [0, 1, 1, 0]),
+    y: useTransform(combined, [0.3, 0.4, 0.6, 0.7], ['7%', '0%', '0%', '-7%']),
   }
   const copy3: StageStyle = {
-    opacity: useTransform(progress, [0.66, 0.76], [0, 1]),
-    y: useTransform(progress, [0.66, 0.76], ['7%', '0%']),
+    opacity: useTransform(combined, [0.66, 0.76], [0, 1]),
+    y: useTransform(combined, [0.66, 0.76], ['7%', '0%']),
   }
 
   /* ── Frame beats: crossfade + vertical glide ──────────────────────────── */
   const panel1: StageStyle = {
-    opacity: useTransform(progress, [0.28, 0.38], [1, 0]),
-    y: useTransform(progress, [0, 0.38], ['0%', '-3.5%']),
+    opacity: useTransform(combined, [0.28, 0.38], [1, 0]),
+    y: useTransform(combined, [0, 0.38], ['0%', '-3.5%']),
   }
   const panel2: StageStyle = {
-    opacity: useTransform(progress, [0.3, 0.4, 0.62, 0.72], [0, 1, 1, 0]),
-    y: useTransform(progress, [0.3, 0.4, 0.62, 0.72], ['4%', '0%', '0%', '-4%']),
+    opacity: useTransform(combined, [0.3, 0.4, 0.62, 0.72], [0, 1, 1, 0]),
+    y: useTransform(combined, [0.3, 0.4, 0.62, 0.72], ['4%', '0%', '0%', '-4%']),
   }
   const panel3: StageStyle = {
-    opacity: useTransform(progress, [0.66, 0.76], [0, 1]),
-    y: useTransform(progress, [0.66, 0.76], ['4%', '0%']),
+    opacity: useTransform(combined, [0.66, 0.76], [0, 1]),
+    y: useTransform(combined, [0.66, 0.76], ['4%', '0%']),
   }
 
   /* ── Depth: the photograph zooms inside its mask ──────────────────────── */
-  const zoom1 = useTransform(progress, [0, 0.35], [1, 1.08])
-  const zoom2 = useTransform(progress, [0.34, 0.66], [1.1, 1])
-  const zoom3 = useTransform(progress, [0.7, 1], [1.1, 1])
+  const zoom1 = useTransform(combined, [0, 0.35], [1, 1.08])
+  const zoom2 = useTransform(combined, [0.34, 0.66], [1.1, 1])
+  const zoom3 = useTransform(combined, [0.7, 1], [1.1, 1])
 
   /* ── Beat rail + scroll hint ─────────────────────────────────────────── */
   const segment = [
-    useTransform(progress, [0, 0.34], [1, 0.28]),
-    useTransform(progress, [0.3, 0.4, 0.6, 0.7], [0.28, 1, 1, 0.28]),
-    useTransform(progress, [0.66, 0.76], [0.28, 1]),
+    useTransform(combined, [0, 0.34], [1, 0.28]),
+    useTransform(combined, [0.3, 0.4, 0.6, 0.7], [0.28, 1, 1, 0.28]),
+    useTransform(combined, [0.66, 0.76], [0.28, 1]),
   ]
-  const hintOpacity = useTransform(progress, [0.04, 0.18], [1, 0])
+  const hintOpacity = useTransform(combined, [0.04, 0.18], [1, 0])
 
   /* Which of the three beats is on screen (drives the 01 / 03 counter). */
   const [beatIndex, setBeatIndex] = useState(0)
-  useMotionValueEvent(progress, 'change', (value) => {
+  useMotionValueEvent(combined, 'change', (value) => {
     const next = value < 0.35 ? 0 : value < 0.7 ? 1 : 2
     setBeatIndex((prev) => (prev === next ? prev : next))
   })
@@ -276,9 +325,6 @@ export function HeroAct() {
                   <span className="hidden sm:inline"> · {BRAND.tagline}</span>
                 </p>
               </div>
-              <p className="type-eyebrow shrink-0 text-[9.5px] text-ink-soft">
-                {BUSINESS.freeDeliveryZone}
-              </p>
             </div>
           </div>
 

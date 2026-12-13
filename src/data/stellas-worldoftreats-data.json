@@ -20,7 +20,7 @@
     "nameTop": "Stella's",
     "nameBottom": "worldoftreats",
     "tagline": "Sweetness Made Beautiful",
-    "websiteUrl": "https://stellasworldoftreats.com",
+    "websiteUrl": "https://delkay-byte.github.io/stellas-worldoftreats/",
     "logoImage": "/images/stella-logo.png",
     "whatsappNumber": "233547120079",
     "phoneDisplay": "+233 54 712 0079",
@@ -50,16 +50,16 @@
     "enabled": true,
     "badge": "Christmas Promo",
     "title": "The Christmas Collection",
-    "subtitle": "Christmas cupcake boxes from GHS 80 and festive food baskets from GHS 220. Pre-orders are open, with free delivery within Community 22, Tema.",
+    "subtitle": "Christmas cupcake boxes from GHS 80 and festive food baskets from GHS 220. Pre-orders are open.",
     "ctaLabel": "Order on WhatsApp",
     "image": "/images/xmas-cupcakes-hero.jpg",
     "imageAlt": "Christmas cupcakes decorated with candy cane and gingerbread icing"
   },
   "hero": {
-    "eyebrow": "Community 22, Tema · cakes, small chops & savories",
+    "eyebrow": "cakes, small chops & savories",
     "primaryCta": "Order on WhatsApp",
     "secondaryCta": "Explore menu",
-    "priceNote": "Signature cakes from GHS 300 · free delivery in Community 22, Tema",
+    "priceNote": "Signature cakes from GHS 300",
     "scrollHint": "Scroll to see the bake",
     "stages": [
       {
@@ -90,8 +90,8 @@
         "caption": "Celebration layers & cupcakes",
         "note": "Piped, stacked and filled to order",
         "image": {
-          "url": "/images/hero-celebration-cake.jpg",
-          "alt": "White celebration cake layered with cream and fresh berries"
+          "url": "/images/celebration-gold-stand.jpg",
+          "alt": "Tall vanilla celebration cake with whipped frosting and sprinkles"
         },
         "inset": {
           "url": "/images/cupcake-tray.jpg",
@@ -108,10 +108,10 @@
         "italicLine": 1,
         "body": "Christmas hampers, samosa boxes, peppered chicken and puff-puff — packed hot for the table.",
         "caption": "Party platter & Christmas hamper",
-        "note": "Pre-orders open · free delivery in Tema",
+        "note": "Pre-orders open",
         "image": {
-          "url": "/images/hero-finger-food.jpg",
-          "alt": "Platter of assorted small chops with dipping sauces"
+          "url": "/images/fried-platter-2.jpg",
+          "alt": "Platter of assorted fried small chops with dipping sauces"
         },
         "inset": {
           "url": "/images/xmas-collection-hero.jpg",
@@ -236,8 +236,8 @@
     },
     "finishImages": {
       "buttercream": {
-        "url": "/images/cake-buttercream.jpg",
-        "alt": "Chocolate cake finished with piped buttercream rosettes"
+        "url": "/images/buttercream-swirls.jpg",
+        "alt": "Chocolate cake finished with piped buttercream swirls"
       },
       "whipped-cream": {
         "url": "/images/whipped-cream-finish.jpg",
@@ -259,22 +259,22 @@
       {
         "size": "8 Inch",
         "image": {
-          "url": "/images/funfetti-rainbow-cake.jpg",
-          "alt": "Eight inch celebration cake with colourful sponge layers"
+          "url": "/images/sprinkle-cake.jpg",
+          "alt": "Eight inch chocolate celebration cake finished with sprinkles"
         }
       },
       {
         "size": "10 Inch",
         "image": {
-          "url": "/images/hero-celebration-cake.jpg",
-          "alt": "Ten inch celebration cake layered with cream and fresh berries"
+          "url": "/images/celebration-pink-white.jpg",
+          "alt": "Ten inch celebration cake finished with pastel buttercream and sprinkles"
         }
       },
       {
         "size": "12 Inch",
         "image": {
-          "url": "/images/tiered-wedding-cake.jpg",
-          "alt": "Twelve inch tiered celebration cake finished with fresh flowers"
+          "url": "/images/carrot-cake.jpg",
+          "alt": "Twelve inch carrot cake finished with cream cheese frosting"
         }
       }
     ],
@@ -327,10 +327,10 @@
       "unitLabel": "24 cupcakes",
       "description": "Freshly baked cupcakes pack of 24 for celebrations and gatherings.",
       "includes": [],
-      "photoKey": "cupcakeTray",
+      "photoKey": "cupcakeBox",
       "image": {
-        "url": "/images/cupcake-tray.jpg",
-        "alt": "A tray of piped buttercream cupcakes for a two dozen box"
+        "url": "/images/cupcake-box.jpg",
+        "alt": "Box of frosted cupcakes finished with sprinkles"
       }
     },
     {
@@ -468,8 +468,8 @@
         }
       ],
       "image": {
-        "url": "/images/hero-chocolate-cake.jpg",
-        "alt": "Chocolate truffle layer cake with ganache drip and piped rosettes"
+        "url": "/images/berry-cupcake.jpg",
+        "alt": "Chocolate truffle dome cake topped with fresh berries"
       }
     },
     {
@@ -542,10 +542,10 @@
       "unitLabel": "8-inch round · serves 16–20",
       "description": "Blush-pink buttercream, seasonal berries and a dusting of edible sparkle.",
       "includes": [],
-      "photoKey": "berryCelebrationCake",
+      "photoKey": "celebrationCakeStand",
       "image": {
-        "url": "/images/hero-celebration-cake.jpg",
-        "alt": "White celebration cake layered with cream and fresh berries"
+        "url": "/images/celebration-cake-stand.jpg",
+        "alt": "White frosted celebration cake on a glass cake stand"
       }
     },
     {
@@ -811,8 +811,8 @@
       "includes": [],
       "photoKey": "tieredCake",
       "image": {
-        "url": "/images/tiered-wedding-cake.jpg",
-        "alt": "Tiered white wedding cake finished with fresh flowers"
+        "url": "/images/wedding-tier-white.jpg",
+        "alt": "Three-tier white wedding cake decorated with fresh flowers"
       }
     },
     {
@@ -849,7 +849,7 @@
       "includes": [],
       "photoKey": "modernCelebrationCake",
       "image": {
-        "url": "/images/modern-celebration-cake.jpg",
+        "url": "/images/cake-whipped-cream.jpg",
         "alt": "Smooth-finished celebration cake ready for a logo or brand design"
       }
     },

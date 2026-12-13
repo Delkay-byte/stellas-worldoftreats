@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, Check, Plus } from 'lucide-react'
+import { ArrowUpRight, Check, Plus, ZoomIn } from 'lucide-react'
 import {
   CATEGORIES,
   MENU_FILTERS,
@@ -12,10 +12,11 @@ import {
   type CategoryId,
   type Treat,
 } from '../data/bakeryData'
-import { STORE, cakeStartingPrice } from '../data/storeConfig'
+import { cakeSizeTiers, cakeStartingPrice } from '../data/storeConfig'
 import { useStore } from '../store/StoreContext'
 import { SectionHeading } from './SectionHeading'
 import { CAKE_SIZE_EVENT, CakeBuilder } from './CakeBuilder'
+import { ProductLightbox, type LightboxItem } from './ProductLightbox'
 
 interface MenuCatalogProps {
   scrollTo?: (id: string) => void
@@ -29,6 +30,7 @@ export function MenuCatalog({ scrollTo }: MenuCatalogProps) {
   const { filter, setFilter, add } = useStore()
   const [visible, setVisible] = useState<'all' | CategoryId>(filter)
   const [leaving, setLeaving] = useState(false)
+  const [lightbox, setLightbox] = useState<LightboxItem | null>(null)
   const swapTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearTimeout(swapTimer.current), [])
@@ -162,14 +164,25 @@ export function MenuCatalog({ scrollTo }: MenuCatalogProps) {
               key={`m-${visible}-${treat.id}`}
               style={{ animation: `rise-in 420ms var(--ease-craft) ${Math.min(i, 8) * 40}ms both` }}
             >
-              <MobileTreatRow treat={treat} onAdd={() => add(treat.id)} />
+              <MobileTreatRow
+                treat={treat}
+                onAdd={() => add(treat.id)}
+                onZoom={() =>
+                  setLightbox({
+                    src: treat.image,
+                    alt: treat.alt,
+                    name: treat.name,
+                    detail: `${priceLabel(treat)} · ${treat.portion}`,
+                  })
+                }
+              />
             </li>
           ))}
         </ul>
 
         {/* ── Desktop: visual cards ─────────────────────────────────── */}
         <ul
-          className="mt-6 hidden grid-cols-1 gap-x-5 gap-y-9 transition-opacity duration-200 ease-[var(--ease-craft)] sm:grid-cols-2 md:mt-8 md:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12"
+          className="mt-6 hidden grid-cols-1 gap-x-6 gap-y-10 transition-opacity duration-200 ease-[var(--ease-craft)] sm:grid-cols-2 md:mt-8 md:grid lg:grid-cols-3 lg:gap-x-7 lg:gap-y-14"
           style={{ opacity: leaving ? 0 : 1 }}
         >
           {items.map((treat, i) => (
@@ -177,7 +190,18 @@ export function MenuCatalog({ scrollTo }: MenuCatalogProps) {
               key={`${visible}-${treat.id}`}
               style={{ animation: `rise-in 460ms var(--ease-craft) ${Math.min(i, 6) * 55}ms both` }}
             >
-              <TreatCard treat={treat} onAdd={() => add(treat.id)} />
+              <TreatCard
+                treat={treat}
+                onAdd={() => add(treat.id)}
+                onZoom={() =>
+                  setLightbox({
+                    src: treat.image,
+                    alt: treat.alt,
+                    name: treat.name,
+                    detail: `${priceLabel(treat)} · ${treat.portion}`,
+                  })
+                }
+              />
             </li>
           ))}
         </ul>
@@ -194,22 +218,30 @@ export function MenuCatalog({ scrollTo }: MenuCatalogProps) {
               if (scrollTo) scrollTo('cake-builder')
               else document.getElementById('cake-builder')?.scrollIntoView({ block: 'start' })
             }}
+            onZoom={setLightbox}
           />
         </div>
       </div>
+
+      <ProductLightbox item={lightbox} onClose={() => setLightbox(null)} />
     </section>
   )
 }
 
 /* ── Mobile row ──────────────────────────────────────────────────────────── */
 
-function MobileTreatRow({ treat, onAdd }: { treat: Treat; onAdd: () => void }) {
+function MobileTreatRow({ treat, onAdd, onZoom }: { treat: Treat; onAdd: () => void; onZoom: () => void }) {
   const isQuote = treat.price === 0
 
   return (
     <>
       <div className="flex items-center gap-3 py-3">
-        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-shell-deep sm:h-20 sm:w-20">
+        <button
+          type="button"
+          onClick={onZoom}
+          aria-label={`View larger photo of ${treat.name}`}
+          className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-shell-deep sm:h-20 sm:w-20"
+        >
           <img
             src={treat.image}
             alt={treat.alt}
@@ -219,7 +251,10 @@ function MobileTreatRow({ treat, onAdd }: { treat: Treat; onAdd: () => void }) {
             decoding="async"
             className="h-full w-full object-cover"
           />
-        </div>
+          <span className="absolute inset-0 grid place-items-center bg-ink/0 transition-colors group-hover:bg-ink/25">
+            <ZoomIn className="h-4 w-4 text-cream opacity-0 transition-opacity" aria-hidden />
+          </span>
+        </button>
 
         <div className="min-w-0 flex-1">
           <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-caramel">
@@ -264,29 +299,46 @@ function MobileTreatRow({ treat, onAdd }: { treat: Treat; onAdd: () => void }) {
 
 /* ── Card ────────────────────────────────────────────────────────────────── */
 
-function TreatCard({ treat, onAdd }: { treat: Treat; onAdd: () => void }) {
+function TreatCard({ treat, onAdd, onZoom }: { treat: Treat; onAdd: () => void; onZoom: () => void }) {
   const isQuote = treat.price === 0
   const [pulse, setPulse] = useState(0)
 
   return (
     <article className="group relative flex h-full flex-col">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.1rem] bg-shell-deep">
-        <img
-          src={treat.image}
-          alt={treat.alt}
-          width={1000}
-          height={750}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-[700ms] ease-[var(--ease-craft)] group-hover:scale-[1.035]"
-        />
+        <button
+          type="button"
+          onClick={onZoom}
+          aria-label={`View larger photo of ${treat.name}`}
+          className="absolute inset-0 z-10 h-full w-full cursor-zoom-in"
+        >
+          <img
+            src={treat.image}
+            alt={treat.alt}
+            width={1000}
+            height={750}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-[700ms] ease-[var(--ease-craft)] group-hover:scale-[1.035]"
+          />
+          <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-canvas/90 text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+            <ZoomIn className="h-4 w-4" strokeWidth={1.8} aria-hidden />
+          </span>
+        </button>
         {treat.tag && (
-          <span className="absolute left-3 top-3 rounded-full bg-canvas/92 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink backdrop-blur">
+          <span className="pointer-events-none absolute left-3 top-3 z-20 rounded-full bg-canvas/92 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-ink backdrop-blur">
             {treat.tag}
           </span>
         )}
-        <span className="tnum absolute right-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[11.5px] font-medium text-cream backdrop-blur">
-          {priceLabel(treat)}
+        <span className="tnum pointer-events-none absolute right-3 top-3 z-20 rounded-full bg-ink/85 px-2.5 py-1 text-[11.5px] font-medium text-cream backdrop-blur">
+          {treat.wasPrice && treat.wasPrice > treat.price ? (
+            <>
+              <span className="mr-1.5 line-through opacity-65">{formatGHS(treat.wasPrice)}</span>
+              {priceLabel(treat)}
+            </>
+          ) : (
+            priceLabel(treat)
+          )}
         </span>
       </div>
 
@@ -353,14 +405,16 @@ function PriceList({
   onAdd,
   onCustom,
   onCustomizeSize,
+  onZoom,
 }: {
   items: Treat[]
   includeCakeSummary: boolean
   onAdd: (id: string) => void
   onCustom: () => void
   onCustomizeSize: (size: string) => void
+  onZoom: (item: LightboxItem) => void
 }) {
-  const tiers: CakeTier[] = STORE.cakes.sizeTiers.map((tier) => ({
+  const tiers: CakeTier[] = cakeSizeTiers.map((tier) => ({
     size: tier.size,
     image: tier.image.url,
     alt: tier.image.alt,
@@ -401,7 +455,7 @@ function PriceList({
         </button>
       </div>
 
-      <div className="grid gap-x-8 gap-y-7 lg:grid-cols-2 lg:gap-x-12">
+      <div className="grid gap-x-8 gap-y-8 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-10">
         {grouped.map((group) => (
           <div key={group.id}>
             <h4 className="mt-5 flex items-center gap-2 border-b border-ink/15 pb-2 text-[11.5px] font-bold uppercase tracking-[0.14em] text-ink">
@@ -412,7 +466,12 @@ function PriceList({
               <>
                 <ul className="mt-1 divide-y divide-line">
                   {group.tiers.map((tier) => (
-                    <CakeTierRow key={tier.size} tier={tier} onCustomize={onCustomizeSize} />
+                    <CakeTierRow
+                      key={tier.size}
+                      tier={tier}
+                      onCustomize={onCustomizeSize}
+                      onZoom={onZoom}
+                    />
                   ))}
                 </ul>
                 <p className="mt-3 rounded-lg border border-line/80 bg-white/60 px-3 py-2 text-[11.5px] leading-relaxed text-ink-soft">
@@ -431,7 +490,7 @@ function PriceList({
                 )}
                 <ul className="mt-1 divide-y divide-line">
                   {group.rows.map((treat) => (
-                    <OrderSheetRow key={treat.id} treat={treat} onAdd={onAdd} onCustom={onCustom} />
+                    <OrderSheetRow key={treat.id} treat={treat} onAdd={onAdd} onCustom={onCustom} onZoom={onZoom} />
                   ))}
                 </ul>
               </>
@@ -454,47 +513,67 @@ function PriceList({
 function CakeTierRow({
   tier,
   onCustomize,
+  onZoom,
 }: {
   tier: CakeTier
   onCustomize: (size: string) => void
+  onZoom: (item: LightboxItem) => void
 }) {
   const label = `${tier.size.replace(' Inch', '”')} Cakes`
 
   return (
     <li>
-      <button
-        type="button"
-        onClick={() => onCustomize(tier.size)}
-        className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-xl px-2 py-2.5 text-left transition-colors hover:bg-white/75 active:bg-shell-deep/60 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4"
-        aria-label={`Customise a ${tier.size} cake, starting from ${formatGHS(tier.from)}`}
-      >
-        <img
-          src={tier.image}
-          alt={tier.alt}
-          loading="lazy"
-          decoding="async"
-          width={160}
-          height={160}
-          className="h-16 w-16 shrink-0 rounded-xl object-cover sm:h-20 sm:w-20"
-        />
-        <span className="min-w-0">
+      <div className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 gap-y-2 rounded-xl px-2 py-3 transition-colors hover:bg-white/75 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-5 sm:py-4">
+        <button
+          type="button"
+          onClick={() =>
+            onZoom({
+              src: tier.image,
+              alt: tier.alt,
+              name: label,
+              detail: `From ${formatGHS(tier.from)} · single layer to triple`,
+            })
+          }
+          aria-label={`View larger photo of ${label}`}
+          className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-shell-deep sm:h-24 sm:w-24"
+        >
+          <img
+            src={tier.image}
+            alt={tier.alt}
+            loading="lazy"
+            decoding="async"
+            width={192}
+            height={192}
+            className="h-full w-full object-cover"
+          />
+        </button>
+        <button
+          type="button"
+          onClick={() => onCustomize(tier.size)}
+          className="min-w-0 text-left"
+          aria-label={`Customise a ${tier.size} cake, starting from ${formatGHS(tier.from)}`}
+        >
           <span className="block truncate text-[16px] font-bold leading-snug text-ink transition-colors group-hover:text-caramel sm:text-[17px]">
             {label}
           </span>
           <span className="mt-0.5 block truncate text-[12px] text-ink-soft">
             Single layer to triple · buttercream, whipped cream or fondant
           </span>
-        </span>
+        </button>
         <span className="col-start-2 flex items-center justify-between gap-3 sm:col-start-3 sm:flex-col sm:items-end sm:justify-start sm:gap-1.5">
           <span className="tnum whitespace-nowrap text-[16px] font-semibold text-ink sm:text-[17px]">
             from {formatGHS(tier.from)}
           </span>
-          <span className="flex min-h-9 min-w-[76px] items-center justify-center gap-1 rounded-full border border-ink/20 bg-canvas px-2.5 text-[11px] font-semibold text-ink transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-cream sm:min-w-[92px]">
+          <button
+            type="button"
+            onClick={() => onCustomize(tier.size)}
+            className="flex min-h-9 min-w-[76px] items-center justify-center gap-1 rounded-full border border-ink/20 bg-canvas px-2.5 text-[11px] font-semibold text-ink transition-colors group-hover:border-ink group-hover:bg-ink group-hover:text-cream sm:min-w-[92px]"
+          >
             Customize
             <ArrowUpRight className="h-3 w-3" strokeWidth={2} />
-          </span>
+          </button>
         </span>
-      </button>
+      </div>
     </li>
   )
 }
@@ -503,10 +582,12 @@ function OrderSheetRow({
   treat,
   onAdd,
   onCustom,
+  onZoom,
 }: {
   treat: Treat
   onAdd: (id: string) => void
   onCustom: () => void
+  onZoom: (item: LightboxItem) => void
 }) {
   const [added, setAdded] = useState(false)
   const resetTimer = useRef<number | undefined>(undefined)
@@ -527,21 +608,30 @@ function OrderSheetRow({
 
   return (
     <li>
-      <button
-        type="button"
-        onClick={handleClick}
-        className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 rounded-xl px-2 py-2.5 text-left transition-colors hover:bg-white/75 active:bg-shell-deep/60 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 sm:py-3"
-        aria-label={quoteOnly ? `Request ${treat.name}` : `Add ${treat.name}, ${priceLabel(treat)}`}
-      >
-        <img
-          src={treat.image}
-          alt={treat.alt}
-          loading="lazy"
-          decoding="async"
-          width={160}
-          height={160}
-          className="row-span-2 h-16 w-16 shrink-0 rounded-xl object-cover sm:row-span-1 sm:h-20 sm:w-20"
-        />
+      <div className="group grid w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 gap-y-2 rounded-xl px-2 py-3 transition-colors hover:bg-white/75 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-5 sm:py-4">
+        <button
+          type="button"
+          onClick={() =>
+            onZoom({
+              src: treat.image,
+              alt: treat.alt,
+              name: treat.name,
+              detail: `${priceLabel(treat)} · ${treat.portion}`,
+            })
+          }
+          aria-label={`View larger photo of ${treat.name}`}
+          className="row-span-2 h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-shell-deep sm:row-span-1 sm:h-24 sm:w-24"
+        >
+          <img
+            src={treat.image}
+            alt={treat.alt}
+            loading="lazy"
+            decoding="async"
+            width={192}
+            height={192}
+            className="h-full w-full object-cover"
+          />
+        </button>
         <span className="min-w-0">
           <span className="block truncate text-[16px] font-bold leading-snug text-ink transition-colors group-hover:text-caramel sm:text-[17px]">
             {treat.name}
@@ -551,10 +641,22 @@ function OrderSheetRow({
         </span>
         <span className="col-start-2 flex items-center justify-between gap-3 sm:col-start-3 sm:flex-col sm:items-end sm:justify-start sm:gap-1.5">
           <span className="tnum whitespace-nowrap text-[16px] font-semibold text-ink sm:text-[17px]">
-            {priceLabel(treat)}
+            {treat.wasPrice && treat.wasPrice > treat.price ? (
+              <>
+                <span className="mr-1.5 text-[13px] font-normal text-ink-soft line-through">
+                  {formatGHS(treat.wasPrice)}
+                </span>
+                {priceLabel(treat)}
+              </>
+            ) : (
+              priceLabel(treat)
+            )}
           </span>
-          <span
+          <button
+            type="button"
+            onClick={handleClick}
             aria-live="polite"
+            aria-label={quoteOnly ? `Request ${treat.name}` : `Add ${treat.name}, ${priceLabel(treat)}`}
             className={`flex min-h-9 min-w-[76px] items-center justify-center gap-1 rounded-full border px-2.5 text-[11px] font-semibold transition-colors sm:min-w-[82px] ${
               added
                 ? 'border-[#6e8060] bg-[#e7eddf] text-[#31462c]'
@@ -577,9 +679,9 @@ function OrderSheetRow({
                 Add
               </>
             )}
-          </span>
+          </button>
         </span>
-      </button>
+      </div>
     </li>
   )
 }

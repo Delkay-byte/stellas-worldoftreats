@@ -175,7 +175,22 @@ export const assetUrl = (path: string): string => {
 export const cakePrice = (size: string, layer: string, finish: string): number =>
   STORE.cakes.pricingMatrixGhs[size]?.[layer]?.[finish] ?? 0
 
-export const cakeImage = (finish: string): CakeImage | undefined => STORE.cakes.finishImages[finish]
+/**
+ * Resolve a finish photo against Vite's `base` at the single data exit, so
+ * every consumer (builder, variants, order sheet) gets a deploy-safe URL.
+ */
+export const cakeImage = (finish: string): CakeImage | undefined => {
+  const photo = STORE.cakes.finishImages[finish]
+  return photo ? { ...photo, url: assetUrl(photo.url) } : undefined
+}
+
+/**
+ * "Starting from" showcase rows — same base-resolution rule as `cakeImage`.
+ * Raw `/images/…` here would 404 on the GitHub Pages subpath.
+ */
+export const cakeSizeTiers: { size: string; image: CakeImage }[] = STORE.cakes.sizeTiers.map(
+  (tier) => ({ ...tier, image: { ...tier.image, url: assetUrl(tier.image.url) } }),
+)
 
 /** Cheapest layer × finish combination for a size — the “starting from” price. */
 export const cakeStartingPrice = (size: string): number => {

@@ -106,10 +106,10 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-[12.5px] leading-relaxed text-cream/60">
               <li className="rounded-lg border border-cream/15 bg-cream/5 p-2.5">
                 <span className="block font-semibold text-cream/90">
-                  Free delivery in {BUSINESS.freeDeliveryZone}
+                  Free delivery within Community 22.
                 </span>
                 <span>
-                  Outside {BUSINESS.freeDeliveryZone}: location-based fee, confirmed on WhatsApp.
+                  Outside this zone: location-based fee, confirmed on WhatsApp.
                 </span>
               </li>
               {PROMO.active && (
@@ -200,7 +200,7 @@ export function Footer() {
           <p className="max-w-lg">
             © {year} {BRAND.name} {BRAND.sub} · {BRAND.tagline} ·{' '}
             <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center underline underline-offset-4 hover:text-cream">
-              {BUSINESS.freeDeliveryZone}
+              Open directions
             </a>
           </p>
         </div>

@@ -195,7 +195,7 @@ export function PromoSpotlight() {
 
                 <p className="mt-3 flex items-center gap-2 text-[12px] font-medium text-cocoa">
                   <Gift className="h-4 w-4" aria-hidden />
-                  Free delivery in Community 22, Tema
+                  Free delivery within Community 22
                 </p>
 
                 <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">

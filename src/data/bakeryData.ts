@@ -174,7 +174,7 @@ export const PROMO = {
   label: STORE.activePromoCampaign.badge,
   headline: STORE.activePromoCampaign.title,
   blurb: STORE.activePromoCampaign.subtitle,
-  perk: `Free delivery within ${DELIVERY.baseLocation}.`,
+  perk: `Free delivery within ${DELIVERY.baseLocation.split(',')[0]}.`,
   ctaLabel: STORE.activePromoCampaign.ctaLabel,
   image: assetUrl(STORE.activePromoCampaign.image),
   imageAlt: STORE.activePromoCampaign.imageAlt,
@@ -227,8 +227,8 @@ export const COMPARE = {
       kicker: 'Deep & dense',
       name: 'Classic Cocoa',
       price: 350,
-      image: PHOTOS.chocolateCake,
-      alt: 'Dark chocolate layer cake with ganache drip and piped rosettes',
+      image: PHOTOS.chocolateSlice,
+      alt: 'Slice of chocolate layer cake finished with chocolate drizzle',
       notes: [
         { label: 'Texture', value: 'Dense, fudgy crumb' },
         { label: 'Richness', value: 'Dark 70% cocoa' },
@@ -241,8 +241,8 @@ export const COMPARE = {
       kicker: 'Light & floral',
       name: 'Cream & Berry',
       price: 380,
-      image: PHOTOS.berryCelebrationCake,
-      alt: 'White celebration cake finished with blush buttercream and fresh berries',
+      image: PHOTOS.berryCreamSlice,
+      alt: 'Slice of sponge cake layered with cream and fresh strawberries',
       notes: [
         { label: 'Texture', value: 'Soft vanilla sponge' },
         { label: 'Richness', value: 'Mascarpone & cream' },
@@ -713,7 +713,7 @@ export const PACKS: Pack[] = [
     portion: 'Serves 6–8',
     description: 'A taster of the cake shop: four cake slices, a half-dozen cupcakes and a tray of puff-puff.',
     includes: ['4 assorted cake slices', '6 vanilla cupcakes', '12 puff-puff', 'Ribbon + note card'],
-    image: PHOTOS.sliceBox,
+    image: PHOTOS.giftSliceBox,
     alt: 'Chocolate cake slices packed in a takeaway box',
     photoCredit: 'Pexels, local licensed photograph',
   },
@@ -755,8 +755,8 @@ export const PACKS: Pack[] = [
       '12 peppered chicken skewers',
       '30 puff-puff',
     ],
-    image: PHOTOS.fingerFoodPlatter,
-    alt: 'Platter of assorted fried small chops',
+    image: PHOTOS.friedPlatter,
+    alt: 'Platter of assorted fried small chops with dipping sauces',
     photoCredit: 'unsplash/s1oeDawprxI',
     tag: 'Christmas',
     promo: true,
@@ -788,7 +788,7 @@ export const CAKE_VARIANTS: Treat[] = STORE.cakes.sizes.flatMap((size) =>
         priceMode: 'fixed',
         portion: `${size} · ${layer.label} · ${finish.label}`,
         description: `Made to order: ${size.toLowerCase()} cake, ${layer.label.toLowerCase()}, finished in ${finish.label.toLowerCase()}. Sponge flavour and message confirmed on WhatsApp.`,
-        image: assetUrl(photo?.url ?? '') || FINISH_FALLBACK[finish.id] || PHOTOS.chocolateCake,
+        image: photo?.url || FINISH_FALLBACK[finish.id] || PHOTOS.chocolateCake,
         alt: photo?.alt || `${finish.label} cake`,
         tag: 'Build your cake',
       } satisfies Treat
@@ -921,7 +921,36 @@ export interface OrderDetails {
   notes?: string
 }
 
-export function buildOrderMessage(rawLines: OrderLine[], rawDetails: OrderDetails): string {
+export interface OrderSummary {
+  /** Priced subtotal, exactly as the website order summary shows it. */
+  subtotal: number
+  /** Promo saving already reflected in the prices. */
+  saved?: number
+  /** Delivery charge, only when the site has calculated one. */
+  deliveryFee?: number
+  /** Final estimated total shown on the website. */
+  total?: number
+}
+
+/** Salutation used in customer-facing WhatsApp messages. */
+const ORDER_GREETING_NAME = "Stella's World of Treats"
+
+/** Cake variants carry size · layers · finish in `portion`; label each part. */
+function cakeDetailLines(id: string, portion: string): string[] {
+  if (!id.startsWith('cake-')) return []
+  const [size, layers, finish] = portion.split(' · ')
+  return [
+    size ? `   Size: ${size}` : '',
+    layers ? `   Layers: ${layers}` : '',
+    finish ? `   Finish: ${finish}` : '',
+  ].filter(Boolean)
+}
+
+export function buildOrderMessage(
+  rawLines: OrderLine[],
+  rawDetails: OrderDetails,
+  summary?: OrderSummary,
+): string {
   /* Customer-entered values are normalised here, not at the input, so every
      caller (and any future one) gets the same guarantees. */
   const details = {
@@ -937,15 +966,15 @@ export function buildOrderMessage(rawLines: OrderLine[], rawDetails: OrderDetail
     note: line.note === undefined ? undefined : sanitizeField('lineNote', line.note),
     options: (line.options ?? []).map((label) => sanitizeText(label, 60)).filter(Boolean),
   }))
-  const kind = details.kind === 'order' ? 'ORDER' : 'INQUIRY / CUSTOM REQUEST'
-  const intent = details.kind === 'order' ? 'an order' : 'an inquiry'
-  const rows: string[] = []
-  let total = 0
+  const isOrder = details.kind === 'order'
+  const blocks: string[] = []
+  let computedSubtotal = 0
   let hasQuote = false
+  let itemNo = 0
 
-  lines.forEach((line, i) => {
+  for (const line of lines) {
     const item = getOrderable(line.treatId)
-    if (!item) return
+    if (!item) continue
     const unit =
       item.price +
       (line.options ?? []).reduce((sum, label) => {
@@ -954,42 +983,91 @@ export function buildOrderMessage(rawLines: OrderLine[], rawDetails: OrderDetail
       }, 0)
     const lineTotal = unit * line.qty
     if (item.price === 0 || item.priceMode === 'from') hasQuote = true
-    total += lineTotal
-    rows.push(
-      `${i + 1}. ${item.name} × ${line.qty} — ${formatGHS(lineTotal)}` +
-        (line.options?.length ? `\n    + ${line.options.join(', ')}` : '') +
-        (line.note ? `\n    Note: ${line.note}` : ''),
+    computedSubtotal += lineTotal
+    itemNo += 1
+    blocks.push(
+      [
+        `${itemNo}. ${item.name}`,
+        `   Quantity: ${line.qty}`,
+        ...cakeDetailLines(item.id, item.portion),
+        line.options?.length ? `   Options: ${line.options.join(', ')}` : '',
+        line.note ? `   Note: ${line.note}` : '',
+        `   Subtotal: ${formatGHS(lineTotal)}`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
     )
-  })
+  }
 
-  const summary = lines.reduce((sum, l) => sum + l.qty, 0)
+  const subtotal = summary?.subtotal ?? computedSubtotal
+  const saved = summary?.saved ?? 0
+  const deliveryFee = summary?.deliveryFee ?? 0
+  const total = summary?.total ?? subtotal + deliveryFee
+  const hasItems = blocks.length > 0
 
-  return [
-    `Hello Stella’s worldoftreats!`,
-    `I’d like to place ${intent}.`,
+  const parts: string[] = [
+    `Hello ${ORDER_GREETING_NAME}! 👋`,
     '',
-    `— ${kind} —`,
-    ...rows,
-    '',
-    summary > 0 && !hasQuote ? `Estimated total: ${formatGHS(total)}` : '',
-    hasQuote ? `Some items are quoted on sizing / design — please confirm the final price.` : '',
-    PROMO.active ? `(Christmas promo ${PROMO.label} — I'd like to check availability.)` : '',
-    '',
-    details.name ? `Name: ${details.name}` : null,
-    details.area ? `Delivery / pickup area: ${details.area}` : null,
-    details.area && /pickup/i.test(details.area)
-      ? `Pickup: ${DELIVERY.baseLocation} (exact address shared on confirmation).`
-      : null,
-    details.area && !/pickup/i.test(details.area)
-      ? `Delivery: free within ${DELIVERY.baseLocation}; outside is quoted by location.`
-      : null,
-    details.date ? `Preferred date: ${details.date}` : null,
-    details.notes ? `Notes: ${details.notes}` : null,
-    '',
-    `Sent from your website.`,
+    isOrder
+      ? "I'd like to place an order. Please find my order details below."
+      : "I'd like to make an inquiry. Please find my details below.",
   ]
+
+  if (hasItems) {
+    parts.push('', isOrder ? '🧁 MY ORDER' : '🧁 MY REQUEST', '', blocks.join('\n\n'))
+  }
+
+  if (hasItems) {
+    parts.push(
+      '',
+      '💰 ORDER SUMMARY',
+      '',
+      `Subtotal: ${formatGHS(subtotal)}`,
+      saved > 0 ? `Discount: -${formatGHS(saved)}` : '',
+      deliveryFee > 0 ? `Delivery: ${formatGHS(deliveryFee)}` : '',
+      `Estimated Total: ${formatGHS(total)}`,
+      hasQuote ? 'Some items are quoted on sizing or design — please confirm their final price.' : '',
+    )
+  }
+
+  if (PROMO.active) {
+    parts.push(
+      '',
+      '🎄 PROMOTION',
+      '',
+      PROMO.label,
+      saved > 0
+        ? 'The promotion has been applied to the prices above.'
+        : "Please confirm the promotion's availability and eligibility for this order.",
+    )
+  }
+
+  const customer = [details.name ? `Name: ${details.name}` : ''].filter(Boolean)
+  if (customer.length) parts.push('', '👤 CUSTOMER DETAILS', '', ...customer)
+
+  const isPickup = /pickup|collection/i.test(details.area ?? '')
+  const deliveryLines = [
+    details.area ? `${isPickup ? 'Collection point' : 'Delivery location'}: ${details.area}` : '',
+    details.date ? `Preferred date: ${details.date}` : '',
+  ].filter(Boolean)
+  if (deliveryLines.length) {
+    parts.push('', isPickup ? '🏪 COLLECTION DETAILS' : '🚚 DELIVERY DETAILS', '', ...deliveryLines)
+  }
+
+  if (details.notes) parts.push('', `Notes: ${details.notes}`)
+
+  parts.push(
+    '',
+    'Kindly confirm product availability, the final order amount and the next steps for completing my order.',
+    '',
+    'Thank you! 😊',
+  )
+
+  return parts
     .filter((l) => l !== null && l !== '')
     .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
 }
 
 export interface InquiryFormValues {
@@ -1031,7 +1109,9 @@ export function buildInquiryMessage(raw: InquiryFormValues): string {
     v.details ? `Details: ${v.details}` : null,
     '',
     PROMO.active ? `(I'd like to check what's available for ${PROMO.label}.)` : '',
-    `Sent from your website.`,
+    'Kindly share the options, timing and next steps.',
+    '',
+    'Thank you! 😊',
   ]
     .filter((l) => l !== null && l !== '')
     .join('\n')
