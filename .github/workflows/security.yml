@@ -217,3 +217,6 @@ jobs:
 
       - name: Assert no secrets or private files are tracked
         run: node scripts/verify-gitignore.mjs
+
+      - name: Assert no credentials reached the built bundle
+        run: node scripts/verify-dist-secrets.mjs
