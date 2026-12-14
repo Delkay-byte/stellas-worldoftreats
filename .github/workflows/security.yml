@@ -82,7 +82,7 @@ jobs:
       - name: Upload SARIF to code scanning
         continue-on-error: true
         if: always() && hashFiles('gitleaks-results.sarif') != ''
-        uses: github/codeql-action/upload-sarif@61cd654b0ac758aa1152c5dc14394473d3a4dce9 # v3
+        uses: github/codeql-action/upload-sarif@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
         with:
           sarif_file: gitleaks-results.sarif
           category: gitleaks
@@ -129,7 +129,7 @@ jobs:
       - name: Upload SARIF to code scanning
         continue-on-error: true
         if: always() && hashFiles('semgrep.sarif') != ''
-        uses: github/codeql-action/upload-sarif@38112626f97ac1fd7acf3df7ebca51f4677c1b38 # codeql-bundle-v2.27.6
+        uses: github/codeql-action/upload-sarif@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # codeql-bundle-v2.27.6
         with:
           sarif_file: semgrep.sarif
           category: semgrep
